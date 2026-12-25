@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#2a1550">
+<title>ไพ่แห่งคำตอบ</title>
+<meta property="og:title" content="ไพ่แห่งคำตอบ ✨">
+<meta property="og:description" content="ตั้งคำถามในใจ แล้วให้ไพ่ตอบคุณ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&family=Cinzel:wght@600;700&family=Sriracha&display=swap" rel="stylesheet">
+<style>
+[hidden]{display:none!important}
+:root{--p1:#2a1550;--p2:#4b2a86;--p3:#6b3fb0;--gold:#f2c14e;--gold2:#d99a22;--cream:#e7e3c8;--sage:#cfd3b3;--ink:#3a2a1a;--txt:#f5ecff}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--p1);font-family:'Mitr',system-ui,sans-serif;color:var(--txt);-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+#sky{position:fixed;inset:0;background:
+  radial-gradient(80% 50% at 80% 10%,rgba(160,120,255,.35),transparent 60%),
+  radial-gradient(70% 50% at 10% 90%,rgba(40,60,160,.55),transparent 60%),
+  linear-gradient(170deg,#3a1d6e 0%,#2a1550 45%,#1a0f3a 100%)}
+#sky::after{content:'';position:absolute;inset:0;opacity:.18;background:repeating-radial-gradient(circle at 30% 40%,transparent 0 22px,rgba(255,255,255,.05) 23px 24px)}
+#stars{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.deco{position:fixed;pointer-events:none;opacity:.9;filter:drop-shadow(0 0 12px rgba(242,193,78,.45))}
+.deco.sun{top:-34px;left:-30px;width:150px;animation:spin 60s linear infinite}
+.deco.moon{top:70px;right:-14px;width:90px;animation:float 6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-10px) rotate(-4deg)}}
+
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:max(24px,env(safe-area-inset-top)) 22px max(28px,env(safe-area-inset-bottom));z-index:5;transition:opacity .6s,transform .6s;text-align:center}
+.scene.out{opacity:0;transform:scale(.96);pointer-events:none}
+h1{font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(28px,8vw,38px);letter-spacing:2px;text-shadow:0 0 18px rgba(242,193,78,.5)}
+.th1{font-size:clamp(26px,7.6vw,34px);font-weight:600;color:var(--gold);line-height:1.35;text-shadow:0 0 18px rgba(242,193,78,.4)}
+.sub{color:#d9c9f5;font-size:17.5px;line-height:1.7;margin-top:8px}
+.fade{opacity:0;animation:fadeUp .8s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.btn{margin-top:22px;border:0;font:inherit;font-size:19px;font-weight:500;color:var(--ink);background:linear-gradient(180deg,#ffe08a,#e9ad3a);padding:15px 34px;border-radius:999px;box-shadow:0 10px 26px rgba(242,182,64,.35),inset 0 -3px 0 rgba(0,0,0,.12);cursor:pointer;position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-120%);animation:sweep 2.8s 1s infinite}
+@keyframes sweep{60%,100%{transform:translateX(120%)}}
+.btn:active{transform:scale(.96)}
+.btn.ghost{background:rgba(255,255,255,.1);color:#fff;box-shadow:none;border:1px solid rgba(242,193,78,.5)}
+.btn.ghost::after{display:none}
+
+/* rabbit */
+.bunny{position:relative;width:150px;height:170px;cursor:pointer;animation:hop 3s ease-in-out infinite}
+.bunny.small{width:96px;height:110px}
+@keyframes hop{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-16px)}86%{transform:translateY(0) scaleY(.94)}}
+.bunny svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 18px rgba(0,0,0,.35))}
+.bunny .earL{transform-origin:62px 62px;transition:transform .3s}
+.bunny .earR{transform-origin:88px 62px;transition:transform .3s}
+.bunny.wiggle .earL{animation:earL .6s}
+.bunny.wiggle .earR{animation:earR .6s}
+@keyframes earL{30%{transform:rotate(-18deg)}60%{transform:rotate(8deg)}}
+@keyframes earR{30%{transform:rotate(18deg)}60%{transform:rotate(-8deg)}}
+.bunny .eyesClosed{display:none}
+.bunny.sleep .eyesOpen{display:none}.bunny.sleep .eyesClosed{display:inline}
+.bunny.sleep{animation:breathe 2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.03)}}
+.bunny .glow{opacity:0;transition:opacity .6s}
+.bunny.sleep .glow{opacity:1}
+.bubble{position:relative;background:#fff8ec;color:var(--ink);font-size:15px;line-height:1.6;padding:12px 16px;border-radius:18px;max-width:300px;margin-bottom:10px;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-9px;margin-left:-9px;border:9px solid transparent;border-top-color:#fff8ec;border-bottom:0}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+
+/* topics */
+.topics{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;max-width:360px}
+.topics button{border:1px solid rgba(242,193,78,.5);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:16.5px;padding:10px 16px;border-radius:999px;cursor:pointer;transition:all .2s}
+.topics button.on{background:var(--gold);color:var(--ink);border-color:var(--gold);transform:scale(1.06)}
+
+/* countdown */
+.count{font-family:'Cinzel',serif;font-size:110px;color:var(--gold);text-shadow:0 0 30px rgba(242,193,78,.8),0 0 70px rgba(160,120,255,.6);height:140px;line-height:140px}
+.count.pulse{animation:countIn .9s cubic-bezier(.2,1.4,.4,1)}
+@keyframes countIn{0%{transform:scale(2.4);opacity:0}40%{opacity:1}100%{transform:scale(1);opacity:1}}
+.ring{position:absolute;width:260px;height:260px;border-radius:50%;border:2px dashed rgba(242,193,78,.5);animation:spin 8s linear infinite;pointer-events:none}
+.ring.r2{width:320px;height:320px;border-style:dotted;border-color:rgba(201,112,122,.45);animation-direction:reverse;animation-duration:14s}
+
+/* deck */
+#deck{position:relative;width:100%;max-width:420px;height:300px;margin-top:10px}
+.card{position:absolute;left:50%;top:50%;width:84px;height:140px;margin:-70px 0 0 -42px;perspective:1000px;cursor:pointer;transition:transform .7s cubic-bezier(.2,1,.3,1),opacity .5s,filter .3s}
+.card .inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
+.card.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.back{border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.back svg{width:100%;height:100%}
+.front{transform:rotateY(180deg);border-radius:8px;box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 30px rgba(255,220,160,.35)}
+.front svg,.back svg{width:100%;height:100%;display:block}
+.front .name{font-family:'Cinzel',serif;font-size:10px;width:86%;text-align:center;border-top:1px solid #c9973f;padding:3px 0 6px;letter-spacing:.5px}
+.card.hover-ready:not(.chosen):active{filter:brightness(1.2)}
+.card.dim{opacity:0!important;pointer-events:none;transform:translate(0,120px) scale(.6)!important}
+#bunny4{transition:opacity .5s}#bunny4.gone{opacity:0}
+.card.chosen{z-index:20;cursor:default}
+.card.shine .back{animation:cardGlow 1.2s ease-in-out infinite}
+@keyframes cardGlow{50%{box-shadow:0 0 18px rgba(255,220,150,.9),0 10px 26px rgba(0,0,0,.45)}}
+
+/* mode choice */
+.modes{display:flex;gap:12px;margin-top:22px}
+.mode{width:150px;padding:16px 10px 14px;border-radius:18px;border:1px solid rgba(242,193,78,.55);background:rgba(255,255,255,.07);color:#f5ecff;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .2s,background .2s}
+.mode:active{transform:scale(.95)}
+.mode svg{width:56px;height:56px}
+.mode b{font-weight:500;font-size:19px;color:#f2c14e}
+.mode small{font-size:14px;color:#d9c9f5}
+.seg{display:flex;background:rgba(255,255,255,.08);border:1px solid rgba(242,193,78,.4);border-radius:999px;padding:4px;margin-top:16px}
+.seg button{border:0;background:none;font:inherit;font-size:16px;color:#e9d9f5;padding:8px 18px;border-radius:999px;cursor:pointer}
+.seg button.on{background:#f2c14e;color:#3a2a1a;font-weight:500}
+/* book */
+#bookWrap{position:relative;margin-top:22px;width:min(43vw,200px,21vh);height:calc(min(43vw,200px,21vh) * 1.42);transition:margin .6s;transform:translateX(50%);perspective:1600px}
+#book{position:absolute;inset:0;cursor:pointer}
+.paper{background:linear-gradient(90deg,#e6d6b4 0%,#f8efdb 7%,#fffaf0 45%,#f6ebd3 100%)}
+.paperL{background:linear-gradient(270deg,#e6d6b4 0%,#f8efdb 7%,#fffaf0 45%,#f6ebd3 100%)}
+.bp{position:absolute;inset:0;border-radius:2px 8px 8px 2px;box-shadow:6px 10px 26px rgba(0,0,0,.45);overflow:hidden}
+.bp.base::after{content:'';position:absolute;right:0;top:0;bottom:0;width:5px;background:repeating-linear-gradient(90deg,#d9c8a4 0 1px,#fbf4e4 1px 2px)}
+.bp.left{left:auto;right:100%;border-radius:8px 2px 2px 8px;opacity:0;transition:opacity .4s .5s}
+.bp.left::after{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:repeating-linear-gradient(90deg,#d9c8a4 0 1px,#fbf4e4 1px 2px)}
+#book.isOpen .bp.left{opacity:1}
+.shade{position:absolute;top:0;bottom:0;width:18px;pointer-events:none}
+.shade.r{left:0;background:linear-gradient(90deg,rgba(120,80,30,.28),transparent)}
+.shade.l{right:0;background:linear-gradient(270deg,rgba(120,80,30,.28),transparent)}
+.pg{position:absolute;inset:9% 12% 8% 13%;display:flex;flex-direction:column;align-items:center;color:#6a4a2a}
+.pg .hd{font-family:'Cinzel',serif;font-size:7.5px;letter-spacing:1.5px;color:#a8762a;margin-bottom:5px}
+.pg .orn{width:44%;height:6px;margin-bottom:6px;background:radial-gradient(circle,#c9973f 1.4px,transparent 1.6px) center/8px 6px repeat-x;opacity:.8}
+.pg .tx{width:100%;flex:1;display:flex;flex-direction:column;gap:3.4px}
+.pg .tx i{display:block;height:2.4px;border-radius:2px;background:rgba(90,60,30,.32)}
+.pg .tx i.cap{height:9px;width:9px!important;background:#b8862e;border-radius:1px;float:left}
+.pg .vig{width:34%;margin:4px auto;opacity:.85}
+.pg .no{font-family:'Cinzel',serif;font-size:7px;color:#a8762a;margin-top:4px}
+.lines{display:none}
+.leaf{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform .34s cubic-bezier(.4,.1,.6,1)}
+.leaf.slow{transition-duration:1s}
+.leaf .f,.leaf .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 8px 8px 2px;overflow:hidden}
+.leaf .b{transform:rotateY(180deg);border-radius:8px 2px 2px 8px}
+.leaf.turn{transform:rotateY(-178deg)}
+.leaf .f::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.08));pointer-events:none}
+.cover{position:absolute;inset:0;transform-origin:0 50%;transform-style:preserve-3d;transition:transform 1.2s cubic-bezier(.3,.1,.3,1);z-index:500}
+.cover .f,.cover .b{position:absolute;inset:-4px -6px -4px -2px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 10px 10px 3px}
+.cover .f{background:
+  radial-gradient(circle at 45% 38%,rgba(255,255,255,.12),transparent 55%),
+  repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 5px),
+  linear-gradient(160deg,#5a2f98,#3a1b6c 55%,#26114c);
+  box-shadow:8px 12px 30px rgba(0,0,0,.6),inset 10px 0 12px rgba(0,0,0,.45),inset -2px 0 0 rgba(255,255,255,.06)}
+.cover .f svg{position:absolute;inset:0;width:100%;height:100%}
+.cover .b{transform:rotateY(180deg);border-radius:10px 3px 3px 10px;background:linear-gradient(270deg,#2a1350,#3d1f70);border:2px solid #c9973f}
+.cover .b .end{position:absolute;inset:6px 6px 6px 8px;border-radius:6px;background:
+  radial-gradient(circle at 30% 30%,rgba(242,193,78,.22) 0 2px,transparent 3px) 0 0/14px 14px,
+  linear-gradient(160deg,#efe2c6,#e4d2ad);border:1px solid #c9973f;display:flex;align-items:center;justify-content:center;flex-direction:column;color:#7a5a2a;font-family:'Cinzel',serif;font-size:8px;letter-spacing:1.5px;text-align:center}
+.cover.open{transform:rotateY(-178deg)}
+#book.isOpen .cover{z-index:1;transition:transform 1.2s cubic-bezier(.3,.1,.3,1),z-index 0s 1.2s}
+.cover.closed-hint .f{animation:coverGlow 2s ease-in-out infinite}
+@keyframes coverGlow{50%{box-shadow:8px 12px 30px rgba(0,0,0,.6),0 0 30px rgba(242,193,78,.55),inset 10px 0 12px rgba(0,0,0,.45)}}
+.ribbon{position:absolute;left:62%;bottom:-26px;width:9px;height:42px;background:linear-gradient(90deg,#8e1f2a,#c23a44,#8e1f2a);clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:600;transition:opacity .4s}
+#book.isOpen .ribbon{left:96%}
+.pageAns{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;color:#6a4a30;opacity:0;transition:opacity .8s;z-index:3}
+.pageAns.on{opacity:1}
+.pageAns .pn{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:#a8762a}
+.pageAns .mini{width:80%;margin-top:6px}.pageAns .mini svg{width:100%;display:block;filter:drop-shadow(0 4px 8px rgba(120,80,40,.25))}
+.glowPage{animation:pageGlow 1.6s ease-out}
+@keyframes pageGlow{0%{box-shadow:6px 10px 26px rgba(0,0,0,.45),0 0 0 rgba(255,220,150,0)}40%{box-shadow:6px 10px 26px rgba(0,0,0,.45),0 0 50px rgba(255,220,150,.9)}}
+#s4,#s5{transition:padding .6s,opacity .6s,transform .6s}
+#s5.answered{justify-content:flex-start;padding-top:max(70px,calc(env(safe-area-inset-top) + 56px))}
+#s5.answered #b5{display:none}
+#s5.answered #bookWrap{margin-top:0}
+.homeBtn{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;z-index:30;border:1px solid rgba(242,193,78,.5);background:rgba(20,10,45,.6);color:#f2c14e;font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.ans .thn{font-size:15px;color:#8a5a14;margin-top:2px}
+.ans .kw{font-size:12.5px;color:#9a8a6a;margin-top:1px}
+.ans .more{opacity:0;animation:fadeUp .7s forwards;margin-top:12px;border-top:1px dashed rgba(184,134,46,.5);padding-top:10px;text-align:left}
+.ans .yes{text-align:center;font-size:15px;color:#6a4a30;margin-bottom:8px}
+.ans .yes b{display:inline-block;color:#fff;font-weight:600;padding:3px 14px;border-radius:999px;margin-left:6px}
+.ans .kv{font-size:15.5px;line-height:1.6;color:#4a3420;margin-top:6px}
+.ans .kv span{display:block;font-size:12.5px;color:#a8762a;font-weight:500;letter-spacing:.5px}
+#answerBox{overflow-y:auto;justify-content:flex-start}
+#s5.answered #bookWrap{width:min(36vw,190px,16vh);height:calc(min(36vw,190px,16vh) * 1.42)}
+@media (max-height:760px){#answerBox{top:36%}.ans{padding:14px 14px 12px}.ans .msg{font-size:22px}.ans .kv{font-size:14px;margin-top:4px}.ans .more{margin-top:8px;padding-top:8px}.row .btn{padding:12px 10px;font-size:16px}}
+#s1.back .fade{opacity:1!important;animation:none!important;transform:none!important}
+/* answer */
+#answerBox{position:fixed;left:0;right:0;top:44%;bottom:0;-webkit-overflow-scrolling:touch;padding:0 18px max(22px,env(safe-area-inset-bottom));z-index:15;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ans{border:1px solid rgba(201,151,63,.4);background:rgba(255,250,242,.97);color:var(--ink);border-radius:22px;padding:18px 18px 16px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:ansIn .7s cubic-bezier(.2,1.3,.4,1)}
+@keyframes ansIn{from{opacity:0;transform:translateY(60px) scale(.9)}}
+.ans .kind{font-size:14.5px;letter-spacing:1px;color:#8a5a14;font-weight:500}
+.ans .msg{font-size:26px;font-weight:600;line-height:1.5;margin-top:6px;color:#9a4a52}
+.ans .msg span{display:inline-block;opacity:0;animation:wordIn .5s forwards}
+@keyframes wordIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
+.gift{margin-top:12px;background:#f3ead6;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.6;color:#5a4320;text-align:left;display:flex;gap:10px;align-items:flex-start}
+.gift .gb{flex:0 0 auto;width:44px;height:50px}
+.gift b{color:#8a5a14;font-weight:600;display:block;font-size:12.5px}
+.row{display:flex;gap:10px;margin-top:12px;width:100%;max-width:420px}
+.row .btn{flex:1;margin-top:0;padding:14px 10px;font-size:15.5px}
+.foot{font-family:'Sriracha',cursive;color:var(--gold);font-size:15px;margin-top:10px;opacity:.9}
+.sound{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;z-index:30;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);font-size:17px;color:#fff;cursor:pointer}
+.toast{position:fixed;left:50%;top:max(20px,env(safe-area-inset-top));transform:translate(-50%,-90px);background:#fff8ec;color:var(--ink);padding:10px 16px;border-radius:999px;font-size:14px;z-index:60;transition:transform .4s cubic-bezier(.3,1.5,.5,1);box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
+.toast.on{transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div id="sky"></div>
+<canvas id="stars"></canvas>
+<svg class="deco sun" viewBox="-60 -60 120 120"><g fill="#e9b43c" stroke="#a8761a" stroke-width="1"><g id="rays">
+  <path d="M0-58L6-30L-6-30Z"/><path d="M0 58L6 30L-6 30Z"/><path d="M-58 0L-30 6L-30-6Z"/><path d="M58 0L30 6L30-6Z"/>
+  <path d="M41-41L24-16L16-24Z"/><path d="M-41 41L-24 16L-16 24Z"/><path d="M41 41L16 24L24 16Z"/><path d="M-41-41L-16-24L-24-16Z"/></g>
+  <circle r="28"/></g><circle r="20" fill="none" stroke="#a8761a" stroke-width="1" stroke-dasharray="1.5 3"/></svg>
+<svg class="deco moon" viewBox="0 0 100 100"><path d="M62 8a44 44 0 1 0 30 70A36 36 0 1 1 62 8z" fill="#efd28a" stroke="#a8761a" stroke-width="1.5"/></svg>
+<button class="homeBtn" id="homeBtn" hidden>‹ หน้าแรก</button>
+<button class="sound" id="soundBtn" aria-label="เสียง" style="font-family:Cinzel,serif;font-size:18px;color:#e9d9b0">♪</button>
+
+<!-- S1 intro -->
+<section class="scene" id="s1">
+  
+  <p class="sub fade" style="animation-delay:.3s;font-size:15px;letter-spacing:3px;color:#e9d9b0">เฉพาะสำหรับ<span id="hiName">คุณโจ้</span></p>
+  <h1 class="fade" style="animation-delay:1.3s;margin-top:14px">The Book of Answers</h1>
+  <p class="th1 fade" style="animation-delay:1.5s">ไพ่แห่งคำตอบ</p>
+  <p class="sub fade" style="animation-delay:1.8s">ทุกคำถามในใจ ล้วนมีคำตอบรออยู่</p>
+  <div class="modes fade" style="animation-delay:2.2s"><button class="mode" data-mode="card"><svg viewBox="0 0 56 56"><rect x="8" y="10" width="22" height="34" rx="3" fill="#f6e3c8" stroke="#c9973f" transform="rotate(-12 19 27)"/><rect x="24" y="8" width="22" height="34" rx="3" fill="#4b2a86" stroke="#f2c14e" transform="rotate(10 35 25)"/><path d="M37 20a6 6 0 1 0 3 9a5 5 0 1 1-3-9z" fill="#f2c14e" transform="rotate(10 35 25)"/></svg><b>เปิดไพ่</b><small>สับไพ่ แล้วเลือกหนึ่งใบ</small></button><button class="mode" data-mode="book"><svg viewBox="0 0 56 56"><path d="M28 14C22 10 12 10 6 12v30c6-2 16-2 22 2z" fill="#fbf3e2" stroke="#c9973f"/><path d="M28 14c6-4 16-4 22-2v30c-6-2-16-2-22 2z" fill="#f3e7cf" stroke="#c9973f"/><path d="M11 20h11M11 25h11M11 30h9M33 20h11M33 25h11M33 30h8" stroke="#c9a46a" stroke-width="1.2"/></svg><b>เปิดหนังสือ</b><small>พลิกหน้า แล้วหยุดตามใจ</small></button></div>
+</section>
+
+<!-- S2 ask -->
+<section class="scene out" id="s2" hidden>
+    <p class="th1">วันนี้ต้องการคำตอบเรื่องใด</p>
+    <p class="sub">เลือกหัวข้อ (ไม่บังคับ)</p>
+  <div class="topics" id="topics">
+    <button>การงาน</button><button>สุขภาพ</button><button>ครอบครัว</button><button>การเงิน</button><button>อนาคต</button><button>เรื่องในใจ</button>
+  </div>
+  <p class="sub" style="margin-top:18px">หลับตา ตั้งคำถามในใจให้ชัดเจน<br>แล้วนับหนึ่งถึงสามพร้อมกัน</p>
+    <button class="btn" id="readyBtn">พร้อมแล้ว</button>
+</section>
+
+<!-- S3 countdown -->
+<section class="scene out" id="s3" hidden>
+  <div class="ring"></div><div class="ring r2"></div>
+  <p class="sub" id="cdText">ตั้งจิตให้มั่น…</p>
+  <div class="count" id="count"></div>
+  </section>
+
+<!-- S4 deck -->
+<section class="scene out" id="s4" hidden>
+  <p class="th1" id="b4" style="font-size:24px">เลือกไพ่หนึ่งใบตามที่ใจบอก</p>
+    <div id="deck"></div>
+</section>
+<section class="scene out" id="s5" hidden>
+  <p class="th1" id="b5" style="font-size:24px">แตะที่หนังสือเพื่อเปิด</p>
+  <div id="bookWrap"><div id="book">
+    <div class="bp left paperL" id="leftPage"><div class="pg" id="leftPg"></div><div class="shade l"></div></div>
+    <div class="bp base paper" id="basePage"><div class="pg" id="basePg"></div><div class="lines" id="baseLines"></div><div class="pageAns" id="pageAns"></div><div class="shade r"></div></div>
+    <div id="leaves"></div>
+    <div class="cover closed-hint" id="cover"><div class="f"><svg viewBox="0 0 120 170" preserveAspectRatio="none"><g fill="none" stroke="#e0b452"><rect x="9" y="8" width="104" height="154" rx="3" stroke-width="1.4"/><rect x="13" y="12" width="96" height="146" rx="2" stroke-width=".6" stroke-dasharray="1.5 2"/></g>
+<g fill="#d9a948" stroke="#a8762a" stroke-width=".6"><path transform="translate(9 8) rotate(0)" d="M0 0 h16 q-2 4 -6 4 h-6 v6 q0 4 -4 6z"/><path transform="translate(113 8) rotate(90)" d="M0 0 h16 q-2 4 -6 4 h-6 v6 q0 4 -4 6z"/><path transform="translate(113 162) rotate(180)" d="M0 0 h16 q-2 4 -6 4 h-6 v6 q0 4 -4 6z"/><path transform="translate(9 162) rotate(270)" d="M0 0 h16 q-2 4 -6 4 h-6 v6 q0 4 -4 6z"/></g>
+<g stroke="#e0b452" stroke-width="1.2" opacity=".85"><line x1="2" y1="34" x2="8" y2="34"/><line x1="2" y1="38" x2="8" y2="38"/><line x1="2" y1="132" x2="8" y2="132"/><line x1="2" y1="136" x2="8" y2="136"/></g>
+<g transform="translate(61 72)"><circle r="30" fill="rgba(0,0,0,.18)" stroke="#e0b452" stroke-width="1.2"/><circle r="24" fill="none" stroke="#e0b452" stroke-width=".6" stroke-dasharray="1.5 2.5"/><path transform="rotate(0.0)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(22.5)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(45.0)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(67.5)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(90.0)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(112.5)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(135.0)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(157.5)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(180.0)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(202.5)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(225.0)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(247.5)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(270.0)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(292.5)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(315.0)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path transform="rotate(337.5)" d="M0 -38 L2 -31 L-2 -31z" fill="#e0b452"/><path d="M6 -16 a17 17 0 1 0 10 27 a14 14 0 1 1 -10 -27z" fill="#f2c14e"/><circle cx="-12" cy="-8" r="1" fill="#f2c14e"/><circle cx="-6" cy="10" r="1" fill="#f2c14e"/><circle cx="-16" cy="4" r="1" fill="#f2c14e"/></g>
+<text x="61" y="122" text-anchor="middle" font-family="Cinzel,serif" font-size="9.5" font-weight="700" fill="#f2c14e" letter-spacing="1.6">THE BOOK</text>
+<text x="61" y="134" text-anchor="middle" font-family="Cinzel,serif" font-size="9.5" font-weight="700" fill="#f2c14e" letter-spacing="1.6">OF ANSWERS</text>
+<path d="M40 142 h42" stroke="#e0b452" stroke-width=".7"/><circle cx="61" cy="142" r="1.6" fill="#f2c14e"/></svg></div><div class="b"><div class="end">EX LIBRIS<br><span style="font-size:11px;margin-top:4px;color:#a8762a">✦</span></div></div></div>
+    <div class="ribbon"></div>
+  </div></div>
+  <button class="btn" id="stopBtn" hidden style="margin-top:34px">หยุดที่หน้านี้</button>
+</section>
+<div id="answerBox" hidden></div>
+
+<div class="toast" id="toast"></div>
+<canvas id="fx"></canvas>
+
+<script>
+const $ = id => document.getElementById(id);
+const P = new URLSearchParams(location.search);
+const TO = (P.get('to') || 'คุณโจ้').slice(0, 20), FROM = (P.get('from') || 'ไอริส').slice(0, 20);
+$('hiName').textContent = TO;
+
+/* ---------- content ---------- */
+const READINGS = {
+  cheer: { name: 'THE SUN', num: 'XIX', label: 'THE SUN · ความสำเร็จ', list: [
+    'สิ่งที่ตั้งใจไว้ จะสำเร็จ', 'เชื่อในประสบการณ์ของตนเอง คำตอบอยู่ในมือแล้ว', 'ถึงเวลาลงมือ จังหวะนี้เหมาะสม',
+    'ความเพียรที่ผ่านมา กำลังจะให้ผล', 'ทางข้างหน้าเปิดกว้างกว่าที่เห็น', 'มีผู้พร้อมสนับสนุน มากกว่าที่คิด',
+    'คำตอบคือ "ได้" หากไม่ละความตั้งใจ', 'ก้าวเล็กๆ ในวันนี้ จะกลายเป็นผลใหญ่ในวันหน้า', 'ความมั่นคงในใจ คือกำลังที่แท้จริง',
+    'เรื่องนี้จะลุล่วงด้วยดี'] },
+  wait: { name: 'THE MOON', num: 'XVIII', label: 'THE MOON · การรอคอย', list: [
+    'ยังไม่ถึงเวลา ขอให้รออีกเล็กน้อย', 'สิ่งดีต้องการเวลาในการเติบโต', 'ช้า ไม่ได้แปลว่าไม่ถึง',
+    'พักก่อน แล้วค่อยตัดสินใจเมื่อใจนิ่ง', 'อดทนอีกสักระยะ แล้วฟ้าจะเปิด', 'สิ่งที่ยังไม่มา อาจกำลังรอเวลาที่ดีที่สุด',
+    'ยังไม่จำเป็นต้องหาคำตอบในวันนี้', 'ได้ทำอย่างเต็มที่แล้ว เท่านี้ก็เพียงพอ'] },
+  letgo: { name: 'THE STAR', num: 'XVII', label: 'THE STAR · การปล่อยวาง', list: [
+    'วางเรื่องนี้ลง แล้วทางใหม่จะปรากฏ', 'บางสิ่งผ่านมาเพื่อสอน ไม่ใช่เพื่ออยู่', 'ปล่อยสิ่งที่หนัก เพื่อรับสิ่งที่ดีกว่า',
+    'สิ่งที่ควบคุมไม่ได้ ให้เวลาเป็นผู้จัดการ', 'ไม่จำเป็นต้องชนะทุกเรื่อง ความสงบมีค่ากว่า', 'ประตูบานหนึ่งปิด อีกบานกำลังเปิด',
+    'ละจากอดีต แล้วอนาคตจะชัดขึ้น'] },
+  future: { name: 'THE WORLD', num: 'XXI', label: 'THE WORLD · อนาคต', list: [
+    'ปีหน้าจะดีกว่าที่คาดไว้', 'ข่าวดีกำลังจะมาถึง', 'สุขภาพที่แข็งแรง จะนำพาทุกสิ่ง',
+    'โอกาสใหม่รออยู่ในที่ที่ไม่คาดคิด', 'สิ่งดีที่ทำไว้ กำลังจะผลิดอกออกผล', 'ครอบครัวคือกำลังสำคัญที่สุด',
+    'ความสำเร็จจะมาในรูปแบบที่ไม่คาดคิด'] },
+};
+
+/* ---------- svg art ---------- */
+const BUNNY_SVG = `<svg viewBox="0 0 150 170"><defs><filter id="wc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="4"/><feGaussianBlur stdDeviation=".6"/></filter><radialGradient id="fur" cx="45%" cy="35%" r="70%"><stop offset="0" stop-color="#fffdf9"/><stop offset=".75" stop-color="#f8f0ea"/><stop offset="1" stop-color="#ead9d2"/></radialGradient></defs>
+ <ellipse class="glow" cx="75" cy="110" rx="70" ry="60" fill="rgba(255,230,190,.5)"/>
+ <ellipse cx="75" cy="161" rx="52" ry="8" fill="#b9c99a" opacity=".55" filter="url(#wc)"/>
+ <g filter="url(#wc)">
+ <g class="earL"><ellipse cx="58" cy="36" rx="12" ry="33" fill="url(#fur)" stroke="#dcc8c0" stroke-width="1.4" transform="rotate(-12 58 36)"/><ellipse cx="58" cy="38" rx="6" ry="23" fill="#f6c2c4" opacity=".85" transform="rotate(-12 58 38)"/></g>
+ <g class="earR"><ellipse cx="92" cy="36" rx="12" ry="33" fill="url(#fur)" stroke="#dcc8c0" stroke-width="1.4" transform="rotate(12 92 36)"/><ellipse cx="92" cy="38" rx="6" ry="23" fill="#f6c2c4" opacity=".85" transform="rotate(12 92 38)"/></g>
+ <ellipse cx="75" cy="128" rx="40" ry="34" fill="url(#fur)" stroke="#dcc8c0" stroke-width="1.4"/>
+ <circle cx="75" cy="88" r="33" fill="url(#fur)" stroke="#dcc8c0" stroke-width="1.4"/>
+ <ellipse cx="56" cy="97" rx="8" ry="5" fill="#f4b3b6" opacity=".55"/><ellipse cx="94" cy="97" rx="8" ry="5" fill="#f4b3b6" opacity=".55"/>
+ <ellipse cx="58" cy="151" rx="12" ry="7.5" fill="url(#fur)" stroke="#dcc8c0" stroke-width="1.4"/><ellipse cx="92" cy="151" rx="12" ry="7.5" fill="url(#fur)" stroke="#dcc8c0" stroke-width="1.4"/>
+ </g>
+ <g class="eyesOpen"><circle cx="64" cy="87" r="3.4" fill="#3a2a2a"/><circle cx="86" cy="87" r="3.4" fill="#3a2a2a"/><circle cx="65.2" cy="85.8" r="1.1" fill="#fff"/><circle cx="87.2" cy="85.8" r="1.1" fill="#fff"/></g>
+ <g class="eyesClosed" stroke="#5a3a3a" stroke-width="2" fill="none" stroke-linecap="round"><path d="M59 88q5 3.5 10 0"/><path d="M81 88q5 3.5 10 0"/></g>
+ <path d="M72.5 94.5l2.5 2.5l2.5-2.5z" fill="#e38a92"/><path d="M75 97v2.5M75 99.5q-3.5 2.5-6 0M75 99.5q3.5 2.5 6 0" stroke="#c49a96" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+ <g transform="translate(96 56)"><circle r="5" cx="-3" fill="#f4a9b0"/><circle r="5" cx="3" fill="#f7bcc0"/><circle r="4.5" cy="-4" fill="#f2a0a8"/><circle r="1.6" fill="#e07a86"/></g>
+</svg>`;
+/* ---------- ornate tarot art (viewBox 0 0 120 200) ---------- */
+const G = '#b8862e', G2 = '#d9a948', INK = '#6a4a2a';
+const sp = (x, y, r, f = G2) => `<path d="M${x} ${y - r}l${r * .28} ${r * .72}l${r * .72} ${r * .28}l-${r * .72} ${r * .28}l-${r * .28} ${r * .72}l-${r * .28}-${r * .72}l-${r * .72}-${r * .28}l${r * .72}-${r * .28}z" fill="${f}"/>`;
+const corner = (x, y, rot) => `<g transform="translate(${x} ${y}) rotate(${rot})" fill="none" stroke="${G}" stroke-width=".8"><path d="M0 14 Q0 0 14 0"/><path d="M4 14 Q4 4 14 4"/><circle cx="2" cy="2" r="1.6" fill="${G}"/><path d="M8 8 q4-1 6 2 q-3 0-4 3 q-1-3-2-5z" fill="${G2}" stroke="none"/></g>`;
+const dots = (n, cx, cy, r, s = 1) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return `<circle cx="${(cx + Math.cos(a) * r).toFixed(1)}" cy="${(cy + Math.sin(a) * r).toFixed(1)}" r="${s}" fill="${G}"/>`; }).join('');
+const rays = (n, cx, cy, r1, r2, w = .6, o = .5) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return `<line x1="${(cx + Math.cos(a) * r1).toFixed(1)}" y1="${(cy + Math.sin(a) * r1).toFixed(1)}" x2="${(cx + Math.cos(a) * r2).toFixed(1)}" y2="${(cy + Math.sin(a) * r2).toFixed(1)}" stroke="${G}" stroke-width="${w}" opacity="${o}"/>`; }).join('');
+const cloud = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})" fill="#fffaf0" stroke="${G}" stroke-width=".8"><path d="M0 10 q0-8 8-8 q2-6 9-5 q6-4 11 2 q8-1 8 8 q0 4-4 4 H3 q-3 0-3-1z"/><path d="M10 6 q3-2 6 0M22 4 q3-1 5 1" fill="none"/></g>`;
+const flower = (x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="2.4" ry="4.6" cy="-4" fill="${G2}" stroke="${G}" stroke-width=".5" transform="rotate(${a})"/>`).join('')}<circle r="2" fill="${INK}"/></g>`;
+
+const FRAME = (num, name, inner) => `<svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+ <defs><radialGradient id="pg" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#fffbf2"/><stop offset=".7" stop-color="#f7ecd8"/><stop offset="1" stop-color="#efdcc4"/></radialGradient>
+ <pattern id="sp" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".5" fill="${G}" opacity=".35"/><circle cx="9" cy="10" r=".4" fill="${G}" opacity=".3"/></pattern></defs>
+ <rect x="0" y="0" width="120" height="200" rx="8" fill="url(#pg)"/>
+ <rect x="0" y="0" width="120" height="200" rx="8" fill="url(#sp)"/>
+ <rect x="4" y="4" width="112" height="192" rx="6" fill="none" stroke="${G}" stroke-width="1.4"/>
+ <rect x="7.5" y="7.5" width="105" height="185" rx="4" fill="none" stroke="${G}" stroke-width=".6"/>
+ ${Array.from({ length: 13 }, (_, i) => `<circle cx="${14 + i * 7.7}" cy="5.8" r=".7" fill="${G}"/><circle cx="${14 + i * 7.7}" cy="194.2" r=".7" fill="${G}"/>`).join('')}
+ ${corner(9, 9, 0)}${corner(111, 9, 90)}${corner(111, 191, 180)}${corner(9, 191, 270)}
+ <path d="M44 9 h32 l-4 9 h-24z" fill="#fbf3e2" stroke="${G}" stroke-width=".8"/>
+ <text x="60" y="16.4" text-anchor="middle" font-family="Cinzel,serif" font-size="7" font-weight="700" fill="${INK}">${num}</text>
+ <g>${inner}</g>
+ <path d="M14 172 h92 l-5 7 l5 7 h-92 l5-7z" fill="#fbf3e2" stroke="${G}" stroke-width=".8"/>
+ <text x="60" y="182" text-anchor="middle" font-family="Cinzel,serif" font-size="7.6" font-weight="700" fill="${INK}" letter-spacing=".6">${name}</text>
+</svg>`;
+
+const ARCANA = {
+  magician: { name: 'THE MAGICIAN', num: 'I', kind: 'cheer', art: `
+    ${rays(24, 60, 88, 40, 62, .5, .35)}
+    <path d="M44 46 c0-8 14-8 16 0 c2 8 16 8 16 0 c0-8-14-8-16 0 c-2 8-16 8-16 0z" fill="none" stroke="${G}" stroke-width="2"/>
+    <line x1="60" y1="60" x2="60" y2="124" stroke="${G}" stroke-width="3" stroke-linecap="round"/>${sp(60, 58, 7)}
+    <path d="M26 128 h68 v6 h-68z" fill="#f3e2c2" stroke="${G}"/><path d="M30 134 v20 M90 134 v20" stroke="${G}" stroke-width="1.2"/>
+    <path d="M32 116 h10 l-2 12 h-6z" fill="${G2}" stroke="${G}" stroke-width=".7"/><circle cx="82" cy="122" r="6" fill="none" stroke="${G}" stroke-width="1.2"/>${sp(82, 122, 4, G)}
+    ${flower(22, 160, .9)}${flower(98, 160, .9)}${flower(60, 162, .8)}${sp(24, 40, 3)}${sp(96, 38, 3.5)}${sp(30, 96, 2)}${sp(92, 100, 2.2)}` },
+  empress: { name: 'THE EMPRESS', num: 'III', kind: 'future', art: `
+    ${dots(12, 60, 62, 26, 0)}${Array.from({ length: 12 }, (_, i) => { const a = i / 12 * Math.PI * 2 - Math.PI / 2; return sp(+(60 + Math.cos(a) * 26).toFixed(1), +(62 + Math.sin(a) * 26).toFixed(1), 3.2); }).join('')}
+    <circle cx="60" cy="58" r="12" fill="none" stroke="${G}" stroke-width="2"/><line x1="60" y1="70" x2="60" y2="88" stroke="${G}" stroke-width="2"/><line x1="52" y1="80" x2="68" y2="80" stroke="${G}" stroke-width="2"/>
+    ${[-1, 1].map(d => `<g transform="translate(${60 + d * 28} 138) scale(${d} 1)"><path d="M0 26 C0 10 2 0 6 -12" stroke="${G}" stroke-width="1.2" fill="none"/>${[0, 1, 2, 3, 4].map(i => `<ellipse cx="${3 + i * .8}" cy="${16 - i * 6}" rx="2.2" ry="4" fill="${G2}" transform="rotate(25 ${3 + i * .8} ${16 - i * 6})"/>`).join('')}</g>`).join('')}
+    <path d="M30 150 q30 -26 60 0 q-30 14 -60 0z" fill="#f6d7cf" stroke="${G}" stroke-width=".8"/>${flower(60, 146, 1.1)}${flower(44, 150, .7)}${flower(76, 150, .7)}` },
+  strength: { name: 'STRENGTH', num: 'VIII', kind: 'cheer', art: `
+    <path d="M46 40 c0-7 12-7 14 0 c2 7 14 7 14 0 c0-7-12-7-14 0 c-2 7-14 7-14 0z" fill="none" stroke="${G}" stroke-width="1.8"/>
+    <circle cx="60" cy="98" r="34" fill="none" stroke="${G}" stroke-width=".7" stroke-dasharray="2 3"/>
+    ${Array.from({ length: 18 }, (_, i) => { const a = i / 18 * Math.PI * 2; return `<path d="M${(60 + Math.cos(a) * 22).toFixed(1)} ${(98 + Math.sin(a) * 22).toFixed(1)} L${(60 + Math.cos(a + .17) * 32).toFixed(1)} ${(98 + Math.sin(a + .17) * 32).toFixed(1)}" stroke="${G2}" stroke-width="3" stroke-linecap="round"/>`; }).join('')}
+    <circle cx="60" cy="98" r="20" fill="#f3d79a" stroke="${G}" stroke-width="1.2"/>
+    <circle cx="60" cy="98" r="13" fill="none" stroke="${G}" stroke-width=".7" stroke-dasharray="1.5 2"/>${sp(60, 98, 7, G)}
+    ${flower(30, 150, 1)}${flower(46, 158, .8)}${flower(74, 158, .8)}${flower(90, 150, 1)}<path d="M20 160 q40-18 80 0" stroke="${G}" fill="none" stroke-width=".8"/>${sp(26, 60, 3)}${sp(94, 62, 3)}` },
+  hermit: { name: 'THE HERMIT', num: 'IX', kind: 'wait', art: `
+    <path d="M10 160 L36 112 L52 136 L70 98 L110 160z" fill="#efe1c6" stroke="${G}" stroke-width=".9"/><path d="M70 98 l-6 12 l6-3 l5 4z M36 112 l-5 9 l5-2 l4 3z" fill="#fff"/>
+    <line x1="60" y1="40" x2="60" y2="58" stroke="${G}" stroke-width="1.2"/>
+    <path d="M48 58 h24 l-3 6 h-18z" fill="${G2}" stroke="${G}" stroke-width=".8"/><path d="M50 64 h20 v24 h-20z" fill="#fff6dc" stroke="${G}" stroke-width="1.2"/><path d="M48 88 h24 l-3 5 h-18z" fill="${G2}" stroke="${G}" stroke-width=".8"/>
+    ${sp(60, 76, 7)}${rays(16, 60, 76, 16, 30, .6, .45)}
+    ${sp(22, 40, 2.5)}${sp(98, 46, 3)}${sp(30, 78, 2)}${sp(92, 84, 2)}${sp(18, 100, 1.6)}
+    <path d="M44 34 a16 16 0 0 1 32 0" fill="none" stroke="${G}" stroke-width=".6" stroke-dasharray="1.5 2.5"/>` },
+  wheel: { name: 'WHEEL OF FORTUNE', num: 'X', kind: 'future', art: `
+    ${cloud(10, 30, .7)}${cloud(84, 30, .7)}${cloud(10, 146, .7)}${cloud(84, 146, .7)}
+    <circle cx="60" cy="96" r="38" fill="#fbf0da" stroke="${G}" stroke-width="1.6"/><circle cx="60" cy="96" r="31" fill="none" stroke="${G}" stroke-width=".8"/>
+    <circle cx="60" cy="96" r="14" fill="#f3d79a" stroke="${G}" stroke-width="1.2"/>${dots(24, 60, 96, 34.5, .8)}
+    ${Array.from({ length: 8 }, (_, i) => { const a = i / 8 * Math.PI * 2; return `<line x1="${(60 + Math.cos(a) * 14).toFixed(1)}" y1="${(96 + Math.sin(a) * 14).toFixed(1)}" x2="${(60 + Math.cos(a) * 31).toFixed(1)}" y2="${(96 + Math.sin(a) * 31).toFixed(1)}" stroke="${G}" stroke-width="1.1"/>`; }).join('')}
+    ${['T', 'A', 'R', 'O'].map((t, i) => { const a = i / 4 * Math.PI * 2 - Math.PI / 2 + Math.PI / 8; return `<text x="${(60 + Math.cos(a) * 23).toFixed(1)}" y="${(98.5 + Math.sin(a) * 23).toFixed(1)}" font-family="Cinzel,serif" font-size="6" font-weight="700" fill="${INK}" text-anchor="middle">${t}</text>`; }).join('')}
+    ${sp(60, 96, 6, G)}` },
+  temperance: { name: 'TEMPERANCE', num: 'XIV', kind: 'letgo', art: `
+    ${rays(20, 60, 50, 10, 22, .6, .5)}<circle cx="60" cy="50" r="9" fill="#f3d79a" stroke="${G}"/>
+    <path d="M54 54 l6-10 l6 10z" fill="none" stroke="${INK}" stroke-width="1"/>
+    <path d="M30 86 h18 l-3 20 h-12z" fill="${G2}" stroke="${G}" stroke-width="1"/><path d="M72 120 h18 l-3 20 h-12z" fill="${G2}" stroke="${G}" stroke-width="1"/>
+    <path d="M44 90 C64 92 70 104 78 120" stroke="#8fc1dc" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M44 90 C64 92 70 104 78 120" stroke="#fff" stroke-width="1" fill="none" stroke-dasharray="2 4"/>
+    <path d="M14 162 q12-6 24 0 t24 0 t24 0 t24 0" stroke="#8fc1dc" stroke-width="1.4" fill="none"/><path d="M14 168 q12-6 24 0 t24 0 t24 0 t24 0" stroke="${G}" stroke-width=".7" fill="none"/>
+    ${flower(24, 146, .8)}${flower(98, 100, .7)}${sp(96, 70, 3)}${sp(22, 120, 2.4)}` },
+  star: { name: 'THE STAR', num: 'XVII', kind: 'letgo', art: `
+    ${rays(32, 60, 74, 8, 46, .5, .4)}
+    <path d="M60 36 l6 28 l28 10 l-28 10 l-6 28 l-6-28 l-28-10 l28-10z" fill="${G2}" stroke="${G}" stroke-width="1"/><path d="M60 50 l3 18 l18 6 l-18 6 l-3 18 l-3-18 l-18-6 l18-6z" fill="#fff6dc"/>
+    ${[[24, 40], [96, 40], [20, 92], [100, 96], [32, 124], [88, 126], [60, 128]].map(([x, y]) => sp(x, y, 4.5)).join('')}
+    <path d="M12 150 q12-6 24 0 t24 0 t24 0 t24 0" stroke="#8fc1dc" stroke-width="1.6" fill="none"/><path d="M16 158 q11-5 22 0 t22 0 t22 0 t22 0" stroke="${G}" stroke-width=".7" fill="none"/>` },
+  moon: { name: 'THE MOON', num: 'XVIII', kind: 'wait', art: `
+    ${rays(36, 60, 64, 26, 40, .5, .45)}<circle cx="60" cy="64" r="24" fill="#f7ecd2" stroke="${G}" stroke-width="1"/>
+    <path d="M66 42 a22 22 0 1 0 12 38 a18 18 0 1 1 -12 -38z" fill="${G2}" stroke="${G}" stroke-width="1"/>
+    ${[0, 1, 2, 3, 4, 5].map(i => `<path d="M${42 + i * 7} ${94 + (i % 2) * 4} q1.5 3 0 5 q-1.5-2 0-5z" fill="${G2}"/>`).join('')}
+    <path d="M18 160 v-44 l6-6 l6 6 v44z M90 160 v-44 l6-6 l6 6 v44z" fill="#efe1c6" stroke="${G}" stroke-width=".9"/><rect x="21.5" y="124" width="5" height="7" fill="${G}"/><rect x="93.5" y="124" width="5" height="7" fill="${G}"/>
+    <path d="M60 162 C56 148 66 140 60 124" stroke="${G}" stroke-width="1" fill="none" stroke-dasharray="2 2"/>
+    ${cloud(8, 30, .55)}${cloud(86, 34, .55)}` },
+  sun: { name: 'THE SUN', num: 'XIX', kind: 'cheer', art: `
+    ${Array.from({ length: 16 }, (_, i) => `<path transform="rotate(${i * 22.5} 60 76)" d="M60 30 Q65 50 60 56 Q55 50 60 30z" fill="${i % 2 ? '#f3d79a' : G2}" stroke="${G}" stroke-width=".6"/>`).join('')}
+    ${rays(48, 60, 76, 30, 50, .4, .35)}<circle cx="60" cy="76" r="20" fill="#fff3d2" stroke="${G}" stroke-width="1.3"/><circle cx="60" cy="76" r="14" fill="none" stroke="${G}" stroke-width=".6" stroke-dasharray="1.5 2"/>
+    ${cloud(10, 118, .8)}${cloud(76, 114, .8)}
+    ${[24, 42, 60, 78, 96].map((x, i) => `<path d="M${x} 166 v-18" stroke="#9aae7a" stroke-width="1.4"/><ellipse cx="${x - 4}" cy="158" rx="4" ry="2" fill="#a9b98a" transform="rotate(-30 ${x - 4} 158)"/>${flower(x, 146 - (i % 2) * 4, 1.1)}`).join('')}` },
+  world: { name: 'THE WORLD', num: 'XXI', kind: 'future', art: `
+    <ellipse cx="60" cy="96" rx="30" ry="46" fill="none" stroke="#9aae7a" stroke-width="5"/>
+    ${Array.from({ length: 22 }, (_, i) => { const a = i / 22 * Math.PI * 2; return `<ellipse cx="${(60 + Math.cos(a) * 30).toFixed(1)}" cy="${(96 + Math.sin(a) * 46).toFixed(1)}" rx="2.6" ry="5" fill="#b9c99a" stroke="#7e9460" stroke-width=".4" transform="rotate(${(a * 57.3 + 90).toFixed(0)} ${(60 + Math.cos(a) * 30).toFixed(1)} ${(96 + Math.sin(a) * 46).toFixed(1)})"/>`; }).join('')}
+    <path d="M60 50 C54 54 54 60 60 62" fill="none" stroke="#c9707a" stroke-width="1.6"/><path d="M60 142 C66 138 66 132 60 130" fill="none" stroke="#c9707a" stroke-width="1.6"/>
+    <circle cx="60" cy="96" r="17" fill="#cfe4f0" stroke="${G}" stroke-width="1"/><path d="M48 92 q6-6 12 0 t11 6 M50 104 q7 4 13-2" stroke="#8fae7a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    ${[[20, 34], [100, 34], [20, 156], [100, 156]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="8" fill="#fbf3e2" stroke="${G}" stroke-width=".8"/>${sp(x, y, 5)}`).join('')}` },
+};
+const KIND_TH = { cheer: 'ความสำเร็จ', wait: 'การรอคอย', letgo: 'การปล่อยวาง', future: 'อนาคต' };
+const cardFront = a => FRAME(a.num, a.name, a.art);
+/* ---------- remaining major arcana art ---------- */
+Object.assign(ARCANA, {
+  fool: { name: 'THE FOOL', num: '0', art: `
+    ${rays(28, 84, 44, 10, 26, .5, .45)}<circle cx="84" cy="44" r="9" fill="#f3d79a" stroke="${G}"/>
+    <path d="M10 160 L40 120 L58 140 L76 112 L110 160z" fill="#efe1c6" stroke="${G}" stroke-width=".9"/>
+    <path d="M30 104 C40 80 52 70 64 66" stroke="${G}" stroke-width="1.4" fill="none"/><circle cx="66" cy="65" r="5" fill="${G2}" stroke="${G}" stroke-width=".7"/>
+    ${flower(34, 96, 1.2)}${cloud(10, 30, .7)}${sp(28, 64, 3)}${sp(100, 82, 2.4)}
+    <path d="M14 166 h92" stroke="${G}" stroke-width=".7" stroke-dasharray="2 3"/>` },
+  priestess: { name: 'THE HIGH PRIESTESS', num: 'II', art: `
+    <rect x="22" y="40" width="12" height="118" fill="#3d2a5a" stroke="${G}" stroke-width=".8"/><rect x="86" y="40" width="12" height="118" fill="#fbf3e2" stroke="${G}" stroke-width=".8"/>
+    <text x="28" y="56" font-family="Cinzel,serif" font-size="7" fill="${G2}" text-anchor="middle">B</text><text x="92" y="56" font-family="Cinzel,serif" font-size="7" fill="${INK}" text-anchor="middle">J</text>
+    <circle cx="60" cy="78" r="16" fill="#fbf3e2" stroke="${G}" stroke-width="1.2"/><path d="M48 70 a14 14 0 0 0 0 16 M72 70 a14 14 0 0 1 0 16" stroke="${G}" stroke-width="1.6" fill="none"/>
+    <path d="M60 100 l0 40 M50 112 h20" stroke="${G}" stroke-width="1.6"/>${Array.from({ length: 8 }, (_, i) => `<circle cx="${42 + (i % 4) * 12}" cy="${148 + Math.floor(i / 4) * 8}" r="3" fill="${G2}" opacity=".7"/>`).join('')}
+    <path d="M66 58 a10 10 0 1 0 6 16 a8 8 0 1 1 -6 -16z" fill="${G2}" transform="translate(-6 -22) scale(.8)"/>` },
+  emperor: { name: 'THE EMPEROR', num: 'IV', art: `
+    <path d="M20 160 L34 120 L46 136 L60 104 L74 136 L86 120 L100 160z" fill="#efe1c6" stroke="${G}" stroke-width=".9"/>
+    <path d="M38 52 l8 14 l14-20 l14 20 l8-14 l-4 30 h-36z" fill="${G2}" stroke="${G}" stroke-width="1"/>${sp(60, 44, 4)}${sp(42, 50, 2.6)}${sp(78, 50, 2.6)}
+    <rect x="38" y="82" width="44" height="6" fill="#f3e2c2" stroke="${G}"/>
+    <circle cx="60" cy="104" r="9" fill="none" stroke="${G}" stroke-width="1.4"/><path d="M60 95 v18 M51 104 h18" stroke="${G}" stroke-width="1.2"/>
+    ${[[24, 30], [96, 30]].map(([x, y]) => `<g transform="translate(${x} ${y})" stroke="${G}" stroke-width="1" fill="none"><path d="M-6 6 q0-10 6-12 q6 2 6 12"/><circle cy="-8" r="2" fill="${G2}"/></g>`).join('')}` },
+  hierophant: { name: 'THE HIEROPHANT', num: 'V', art: `
+    <path d="M30 160 V70 a30 30 0 0 1 60 0 V160" fill="#fbf0da" stroke="${G}" stroke-width="1.2"/><path d="M38 160 V74 a22 22 0 0 1 44 0 V160" fill="none" stroke="${G}" stroke-width=".6" stroke-dasharray="2 2"/>
+    <path d="M60 52 v62 M50 62 h20 M53 72 h14 M56 82 h8" stroke="${G}" stroke-width="2"/>${sp(60, 46, 5)}
+    ${[[46, 128], [74, 128]].map(([x, y]) => `<g transform="translate(${x} ${y})"><path d="M-6 -8 l6 -6 l6 6 l-6 22z" fill="${G2}" stroke="${G}" stroke-width=".7"/></g>`).join('')}
+    <path d="M42 150 h36" stroke="${G}" stroke-width="1"/>${sp(22, 40, 2.6)}${sp(98, 40, 2.6)}` },
+  lovers: { name: 'THE LOVERS', num: 'VI', art: `
+    ${rays(28, 60, 50, 12, 32, .5, .45)}<circle cx="60" cy="50" r="12" fill="#f3d79a" stroke="${G}"/>
+    <path d="M60 128 C40 112 26 98 34 84 C40 74 54 76 60 88 C66 76 80 74 86 84 C94 98 80 112 60 128z" fill="#f6d1cc" stroke="${G}" stroke-width="1.2"/>
+    <path d="M60 120 C46 108 38 98 42 90 C46 84 56 86 60 96 C64 86 74 84 78 90 C82 98 74 108 60 120z" fill="none" stroke="#c9707a" stroke-width=".8"/>
+    ${cloud(8, 30, .6)}${cloud(86, 30, .6)}${flower(30, 150, .9)}${flower(90, 150, .9)}<path d="M30 150 q30 12 60 0" stroke="${G}" fill="none" stroke-width=".8"/>` },
+  chariot: { name: 'THE CHARIOT', num: 'VII', art: `
+    ${Array.from({ length: 10 }, (_, i) => sp(18 + i * 9.5, 34 + (i % 2) * 6, 2.2)).join('')}
+    <path d="M30 70 h60 v44 h-60z" fill="#fbf0da" stroke="${G}" stroke-width="1.2"/><path d="M26 70 h68 l-6-12 h-56z" fill="${G2}" stroke="${G}" stroke-width=".8"/>
+    <path d="M52 86 a10 10 0 1 0 16 0" stroke="${G}" stroke-width="1.4" fill="none"/><path d="M60 80 l3 6 h-6z" fill="${G}"/>
+    ${[38, 82].map(x => `<circle cx="${x}" cy="124" r="11" fill="none" stroke="${G}" stroke-width="1.4"/><circle cx="${x}" cy="124" r="2" fill="${G}"/>${Array.from({ length: 8 }, (_, i) => `<line x1="${x}" y1="124" x2="${(x + Math.cos(i * Math.PI / 4) * 11).toFixed(1)}" y2="${(124 + Math.sin(i * Math.PI / 4) * 11).toFixed(1)}" stroke="${G}" stroke-width=".7"/>`).join('')}`).join('')}
+    <path d="M14 152 h92" stroke="${G}" stroke-width=".8"/><path d="M14 158 q12-4 24 0 t24 0 t24 0 t20 0" stroke="${G}" stroke-width=".6" fill="none"/>` },
+  justice: { name: 'JUSTICE', num: 'XI', art: `
+    <path d="M60 36 v104" stroke="${G}" stroke-width="2"/>${sp(60, 32, 5)}<path d="M28 56 h64" stroke="${G}" stroke-width="1.6"/>
+    ${[28, 92].map(x => `<path d="M${x} 56 l-10 26 h20z" fill="none" stroke="${G}" stroke-width=".8"/><path d="M${x - 12} 82 a12 6 0 0 0 24 0z" fill="${G2}" stroke="${G}" stroke-width=".8"/>`).join('')}
+    <path d="M44 140 h32 l4 10 h-40z" fill="#f3e2c2" stroke="${G}"/>
+    <path d="M86 100 l0 40 M80 106 h12" stroke="${G}" stroke-width="1.4"/><path d="M86 96 l3 -8 l3 8z" fill="${G}" transform="translate(-3 0)"/>
+    ${flower(24, 156, .8)}${flower(96, 156, .8)}` },
+  hanged: { name: 'THE HANGED MAN', num: 'XII', art: `
+    <path d="M24 40 h72 M30 40 v120 M90 40 v120" stroke="${G}" stroke-width="2" fill="none"/>
+    ${Array.from({ length: 6 }, (_, i) => `<ellipse cx="${36 + i * 10}" cy="38" rx="3" ry="5" fill="#b9c99a" transform="rotate(${i % 2 ? 30 : -30} ${36 + i * 10} 38)"/>`).join('')}
+    <circle cx="60" cy="112" r="20" fill="none" stroke="${G2}" stroke-width="1"/>${rays(24, 60, 112, 20, 30, .5, .5)}
+    <circle cx="60" cy="112" r="9" fill="#f3d79a" stroke="${G}"/><path d="M60 40 v63" stroke="${G}" stroke-width="1" stroke-dasharray="2 2"/>
+    ${sp(60, 150, 4)}${sp(44, 140, 2.2)}${sp(76, 140, 2.2)}` },
+  death: { name: 'DEATH', num: 'XIII', art: `
+    <path d="M14 140 q46-20 92 0 v20 h-92z" fill="#cfe4f0" stroke="${G}" stroke-width=".8"/>
+    <path d="M22 140 V96 l6-6 l6 6 V140 M86 140 V96 l6-6 l6 6 V140" fill="#efe1c6" stroke="${G}" stroke-width=".9"/>
+    <path d="M38 128 a22 22 0 0 1 44 0z" fill="#f3d79a" stroke="${G}" stroke-width="1"/>${Array.from({ length: 9 }, (_, i) => { const a = Math.PI + i / 8 * Math.PI; return `<line x1="${(60 + Math.cos(a) * 25).toFixed(1)}" y1="${(128 + Math.sin(a) * 25).toFixed(1)}" x2="${(60 + Math.cos(a) * 34).toFixed(1)}" y2="${(128 + Math.sin(a) * 34).toFixed(1)}" stroke="${G}" stroke-width=".8"/>`; }).join('')}
+    <g transform="translate(60 62)">${[0, 72, 144, 216, 288].map(a => `<ellipse rx="5" ry="8" cy="-7" fill="#fffaf0" stroke="${G}" stroke-width=".7" transform="rotate(${a})"/>`).join('')}<circle r="4" fill="${G2}"/></g>
+    <path d="M60 76 v26" stroke="#9aae7a" stroke-width="1.4"/><ellipse cx="54" cy="92" rx="5" ry="2.4" fill="#a9b98a" transform="rotate(-30 54 92)"/>` },
+  devil: { name: 'THE DEVIL', num: 'XV', art: `
+    <path d="M60 36 l6 18 l18 0 l-14 11 l5 18 l-15-11 l-15 11 l5-18 l-14-11 l18 0z" fill="none" stroke="${G}" stroke-width="1.2" transform="rotate(180 60 62)"/>
+    ${[0, 1, 2, 3, 4].map(i => `<ellipse cx="${30 + i * 10}" cy="${112 + (i % 2) * 2}" rx="5" ry="3.4" fill="none" stroke="${G}" stroke-width="1.6" transform="rotate(${i % 2 ? 90 : 0} ${30 + i * 10} ${112 + (i % 2) * 2})"/>`).join('')}
+    <path d="M78 110 l6 -4 M80 116 l7 2" stroke="${G}" stroke-width="1.4"/>${[0, 1, 2].map(i => `<ellipse cx="${92 + i * 6}" cy="${118 + i * 8}" rx="4.4" ry="3" fill="none" stroke="${G}" stroke-width="1.4" transform="rotate(${i * 40} ${92 + i * 6} ${118 + i * 8})"/>`).join('')}
+    ${sp(88, 104, 4)}${rays(14, 88, 104, 6, 12, .6, .7)}<path d="M18 154 h84" stroke="${G}" stroke-width=".8"/>` },
+  tower: { name: 'THE TOWER', num: 'XVI', art: `
+    <path d="M46 160 V64 h28 V160z" fill="#efe1c6" stroke="${G}" stroke-width="1"/><path d="M42 64 h36 l-4-10 h-28z" fill="${G2}" stroke="${G}" stroke-width=".8"/>
+    ${[78, 96, 114, 132].map(y => `<rect x="56" y="${y}" width="8" height="10" rx="4" fill="${G}" opacity=".7"/>`).join('')}
+    <path d="M90 26 L72 52 L82 54 L66 80" stroke="${G2}" stroke-width="3" fill="none" stroke-linejoin="round"/>${cloud(78, 18, .7)}
+    ${[[26, 70], [30, 100], [94, 90], [100, 120], [22, 130]].map(([x, y]) => sp(x, y, 3.4)).join('')}
+    <path d="M14 160 h92" stroke="${G}" stroke-width=".8"/>` },
+  judgement: { name: 'JUDGEMENT', num: 'XX', art: `
+    ${cloud(20, 30, 1.1)}${rays(30, 60, 44, 20, 46, .5, .4)}
+    <path d="M44 56 L84 90 l4-6 l-36-34z" fill="${G2}" stroke="${G}" stroke-width=".8"/><path d="M84 84 l10 2 l-4 10 z" fill="${G2}" stroke="${G}" stroke-width=".8"/>
+    <rect x="56" y="62" width="14" height="10" fill="#fffaf0" stroke="${G}" stroke-width=".6" transform="rotate(40 63 67)"/><path d="M60 64 v6 M57 67 h6" stroke="#c9707a" stroke-width="1" transform="rotate(40 63 67)"/>
+    <path d="M14 140 q12-6 24 0 t24 0 t24 0 t24 0 V160 H14z" fill="#cfe4f0" stroke="${G}" stroke-width=".8"/>
+    ${[34, 60, 86].map(x => `<rect x="${x - 7}" y="126" width="14" height="16" rx="2" fill="#efe1c6" stroke="${G}" stroke-width=".7"/>${sp(x, 120, 3)}`).join('')}` },
+});
+const ORDER = ['fool', 'magician', 'priestess', 'empress', 'emperor', 'hierophant', 'lovers', 'chariot', 'strength', 'hermit', 'wheel', 'justice', 'hanged', 'death', 'temperance', 'devil', 'tower', 'star', 'moon', 'sun', 'judgement', 'world'];
+
+/* ---------- traditional meanings, framed as guidance ---------- */
+const T = (th, key, yes, msg, way, work, health, family, money, future, heart) => ({ th, key, yes, msg, way, t: { work, health, family, money, future, heart } });
+const TAROT = {
+  fool: T('การเริ่มต้นใหม่', 'การเริ่มต้น · อิสระ · ความกล้า', 'ใช่', 'ถึงเวลาเริ่มต้นสิ่งใหม่ด้วยใจที่เปิดกว้าง', 'ก้าวแรกไม่จำเป็นต้องสมบูรณ์ เพียงเริ่มก็เพียงพอ', 'งานหรือโครงการใหม่มาพร้อมโอกาส ลองได้', 'เริ่มนิสัยดีเล็กๆ ตั้งแต่วันนี้', 'ลองทำกิจกรรมใหม่ร่วมกันในครอบครัว', 'เริ่มได้ แต่วางแผนสำรองไว้ด้วย', 'เส้นทางใหม่กำลังเปิด อย่ากลัวที่จะออกเดิน', 'ปล่อยใจให้เบา แล้วสิ่งใหม่จะเข้ามา'),
+  magician: T('พลังแห่งการลงมือ', 'ความสามารถ · การลงมือ · สมาธิ', 'ใช่', 'ทุกสิ่งที่ต้องใช้ อยู่ในมือของคุณแล้ว', 'ตั้งเป้าหมายให้ชัด แล้วลงมือด้วยตนเอง', 'ฝีมือและประสบการณ์จะพาไปสู่ผลสำเร็จ', 'ใจที่ตั้งมั่นช่วยให้ร่างกายฟื้นตัวได้ดี', 'คำพูดของคุณมีน้ำหนัก ใช้สร้างความเข้าใจ', 'มีช่องทางเพิ่มรายได้จากความถนัดของคุณ', 'สิ่งที่ตั้งใจจะเป็นจริงด้วยมือของคุณเอง', 'เชื่อในตนเอง คำตอบอยู่ที่คุณแล้ว'),
+  priestess: T('ญาณหยั่งรู้', 'ญาณหยั่งรู้ · ความสงบ · สิ่งที่รอเปิดเผย', 'รอก่อน', 'คำตอบอยู่ในความเงียบ ฟังเสียงภายในให้ดี', 'อย่าเพิ่งตัดสินจากสิ่งที่เห็นภายนอก รอให้ข้อมูลครบถ้วน', 'ยังมีข้อมูลบางอย่างที่ยังไม่เปิดเผย รอดูอีกระยะ', 'พักผ่อนให้เพียงพอ ร่างกายกำลังส่งสัญญาณ', 'ฟังมากกว่าพูด แล้วจะเข้าใจกันมากขึ้น', 'ยังไม่ควรตัดสินใจเรื่องใหญ่ ศึกษาให้รอบคอบ', 'สิ่งที่รู้สึกลึกๆ มักถูกต้อง', 'ความรู้สึกแรกของคุณคือคำตอบ'),
+  empress: T('ความอุดมสมบูรณ์', 'ความอุดมสมบูรณ์ · การเติบโต · ความอบอุ่น', 'ใช่', 'สิ่งที่ดูแลมาด้วยใจ กำลังเติบโตงอกงาม', 'ดูแลสิ่งที่มีอยู่ให้ดี แล้วผลจะตามมาเอง', 'งานที่ลงแรงไว้เริ่มผลิดอกออกผล', 'ร่างกายตอบรับดี ใช้ชีวิตใกล้ชิดธรรมชาติ', 'บ้านอบอุ่น มีเรื่องน่ายินดี', 'การเงินมั่นคงและงอกเงย', 'ช่วงเวลาที่อุดมสมบูรณ์กำลังมาถึง', 'ใจที่ให้ จะได้รับกลับมาเสมอ'),
+  emperor: T('ความมั่นคง', 'ความมั่นคง · ภาวะผู้นำ · ระเบียบ', 'ใช่', 'ใช้ประสบการณ์และความหนักแน่นเป็นเครื่องนำทาง', 'วางแผนเป็นขั้นตอน และยืนหยัดในการตัดสินใจ', 'ได้รับความเชื่อถือ เหมาะนำหรือจัดการเรื่องสำคัญ', 'วินัยในการดูแลตนเองคือหัวใจ', 'คุณคือเสาหลัก ความมั่นคงของคุณทำให้ทุกคนอุ่นใจ', 'วางระบบการเงินให้รัดกุม แล้วจะมั่นคง', 'รากฐานที่สร้างไว้จะยืนยาว', 'ใจที่หนักแน่น ไม่หวั่นไหวง่าย'),
+  hierophant: T('คำแนะนำจากผู้รู้', 'ภูมิปัญญา · ประเพณี · ที่ปรึกษา', 'ใช่', 'คำตอบอยู่ในแนวทางที่พิสูจน์แล้ว', 'ปรึกษาผู้มีประสบการณ์ หรือยึดหลักที่เชื่อมั่น', 'ทำตามขั้นตอนที่ถูกต้อง จะผ่านไปได้ด้วยดี', 'ดูแลตามคำแนะนำของแพทย์อย่างสม่ำเสมอ', 'การพบปะญาติพี่น้องช่วยให้ใกล้ชิดกันมากขึ้น', 'เลือกทางที่ปลอดภัยและมั่นคง', 'ความรู้และหลักการจะนำทางได้ดี', 'ศรัทธาในสิ่งที่ยึดถือ จะให้ความสงบ'),
+  lovers: T('การเลือกด้วยใจ', 'การเลือก · ความสัมพันธ์ · ความกลมกลืน', 'ใช่', 'เลือกทางที่ตรงกับคุณค่าในใจของคุณ', 'ถามตนเองว่าสิ่งใดสำคัญที่สุด แล้วเลือกตามนั้น', 'ความร่วมมือที่ดีจะพาไปสู่ผลสำเร็จ', 'สมดุลระหว่างกายและใจคือกุญแจ', 'ความเข้าใจและความรักในบ้านแน่นแฟ้นขึ้น', 'ตัดสินใจร่วมกับคนที่ไว้ใจ', 'การเลือกครั้งนี้จะส่งผลดีในระยะยาว', 'ทำตามใจที่ซื่อตรง แล้วจะไม่เสียใจ'),
+  chariot: T('ชัยชนะจากความมุ่งมั่น', 'ความมุ่งมั่น · การควบคุม · ชัยชนะ', 'ใช่', 'เดินหน้าต่อไป ชัยชนะอยู่ไม่ไกล', 'จดจ่อกับเป้าหมายเดียว อย่าให้สิ่งรอบข้างดึงความสนใจ', 'ความก้าวหน้าเกิดจากความตั้งใจของคุณ', 'ร่างกายแข็งแรงขึ้นเมื่อมีวินัย', 'พาครอบครัวก้าวไปข้างหน้าด้วยกัน', 'ควบคุมรายจ่ายได้ดี เป้าหมายใกล้ความจริง', 'การเดินทางหรือการเปลี่ยนแปลงที่ดีกำลังมา', 'ควบคุมใจได้ ก็ควบคุมสถานการณ์ได้'),
+  strength: T('พลังที่อ่อนโยน', 'ความกล้า · ความอดทน · เมตตา', 'ใช่', 'ความอ่อนโยนและความอดทน คือพลังที่แข็งแกร่งที่สุด', 'ใช้ความใจเย็นแทนการต่อสู้ แล้วทุกอย่างจะคลี่คลาย', 'ผ่านแรงกดดันได้ด้วยความสุขุม', 'ร่างกายมีพลังฟื้นตัวสูง', 'ความใจเย็นของคุณช่วยประคองทุกคน', 'อดทนอีกเล็กน้อย ผลตอบแทนจะคุ้มค่า', 'คุณผ่านเรื่องยากมามาก และจะผ่านไปได้อีก', 'ใจที่มั่นคงคือที่พึ่งของตนเอง'),
+  hermit: T('การไตร่ตรอง', 'การไตร่ตรอง · ความสงบ · แสงนำทางภายใน', 'รอก่อน', 'ใช้เวลาอยู่กับตนเอง แล้วคำตอบจะชัดเจนขึ้น', 'ถอยออกมาหนึ่งก้าว แล้วมองภาพรวมอีกครั้ง', 'ทบทวนแผนก่อนเดินหน้า', 'พักผ่อนและหาเวลาสงบใจ', 'ให้พื้นที่แก่กันและกันบ้าง', 'ชะลอการใช้จ่ายก้อนใหญ่ไว้ก่อน', 'ความเข้าใจที่ลึกซึ้งกำลังจะมา', 'ความสงบคือคำตอบที่ตามหา'),
+  wheel: T('วงล้อแห่งโชคชะตา', 'จังหวะ · การเปลี่ยนแปลง · โชค', 'ใช่', 'วงล้อกำลังหมุนมาทางคุณ จังหวะดีกำลังมาถึง', 'พร้อมรับโอกาส และปรับตัวตามจังหวะชีวิต', 'มีโอกาสใหม่เข้ามาโดยไม่คาดคิด', 'อาการดีขึ้นตามลำดับ', 'มีข่าวดีหรือเหตุการณ์ที่ทำให้ยิ้มได้', 'โชคทางการเงินมีแนวโน้มดี', 'ช่วงขาขึ้นของชีวิตกำลังเริ่มต้น', 'ทุกอย่างมีเวลาของมัน และเวลานั้นใกล้แล้ว'),
+  justice: T('ความยุติธรรม', 'ความถูกต้อง · ความสมดุล · ผลของการกระทำ', 'ใช่', 'สิ่งที่ทำด้วยความถูกต้อง จะได้รับผลที่ยุติธรรม', 'ชั่งน้ำหนักให้รอบด้าน แล้วตัดสินใจอย่างตรงไปตรงมา', 'ผลงานจะได้รับการประเมินอย่างเป็นธรรม', 'รักษาสมดุลการกินและการพักผ่อน', 'พูดคุยกันอย่างเปิดใจและเป็นธรรม', 'เรื่องเอกสารและสัญญาจะออกมาดี', 'ความดีที่ทำไว้ไม่สูญหาย', 'ซื่อตรงกับตนเอง แล้วใจจะเบา'),
+  hanged: T('มุมมองใหม่', 'การหยุดรอ · มุมมองใหม่ · การยอมรับ', 'รอก่อน', 'ลองมองเรื่องนี้จากอีกมุม แล้วทางออกจะปรากฏ', 'ยอมหยุดชั่วคราว เพื่อเห็นสิ่งที่มองข้ามไป', 'ชะลอไว้ก่อน แล้วจะเห็นทางที่ดีกว่า', 'ให้เวลาร่างกายได้พักฟื้น', 'ลองมองจากมุมของอีกฝ่าย', 'อย่าเพิ่งรีบ รอจังหวะที่เหมาะสมกว่านี้', 'การรอครั้งนี้มีความหมาย', 'วางความคาดหวังลง แล้วใจจะโล่ง'),
+  death: T('การเปลี่ยนผ่าน', 'การสิ้นสุด · การเปลี่ยนแปลง · การเริ่มใหม่', 'รอก่อน', 'สิ่งเก่ากำลังจบลง เพื่อเปิดทางให้สิ่งใหม่ที่ดีกว่า', 'ยอมรับการเปลี่ยนแปลง และปล่อยสิ่งที่หมดเวลาแล้ว', 'ช่วงเปลี่ยนผ่านที่นำไปสู่บทใหม่', 'เปลี่ยนนิสัยเดิม แล้วร่างกายจะดีขึ้น', 'ครอบครัวกำลังก้าวเข้าสู่ช่วงใหม่ร่วมกัน', 'ปรับวิธีจัดการเงิน แล้วจะเกิดผลดี', 'บทใหม่ของชีวิตกำลังเริ่มต้น', 'ปล่อยอดีตไป แล้วใจจะพร้อมรับสิ่งใหม่'),
+  temperance: T('ความพอดี', 'ความสมดุล · ความพอดี · ความอดทน', 'ใช่', 'ทางสายกลางคือทางออกที่ดีที่สุด', 'ค่อยเป็นค่อยไป ผสมผสานสิ่งต่างๆ ให้พอดี', 'ความสมดุลระหว่างงานและชีวิตจะนำผลดีมา', 'ความพอดีในทุกสิ่งคือยาที่ดีที่สุด', 'ประนีประนอม แล้วทุกคนจะมีความสุข', 'ใช้จ่ายอย่างพอดี การเงินจะมั่นคง', 'ทุกอย่างจะลงตัวในเวลาที่เหมาะสม', 'ใจที่สงบ ย่อมเห็นทางออกได้ชัด'),
+  devil: T('การปลดพันธนาการ', 'พันธนาการ · ความยึดติด · การหลุดพ้น', 'ยังไม่ใช่', 'สิ่งที่ผูกมัดคุณอยู่ คลายได้ด้วยมือของคุณเอง', 'ระบุสิ่งที่ยึดติด แล้วค่อยๆ ปล่อยมันไป', 'อย่าให้ความเครียดหรือความกลัวควบคุมการตัดสินใจ', 'เลิกนิสัยที่บั่นทอนสุขภาพ', 'วางความคาดหวังที่หนักเกินไปลงบ้าง', 'ระวังการใช้จ่ายตามอารมณ์', 'เมื่อหลุดจากพันธนาการ อิสรภาพรออยู่', 'คุณเป็นอิสระมากกว่าที่คิด'),
+  tower: T('การเปลี่ยนแปลงฉับพลัน', 'การเปลี่ยนแปลงฉับพลัน · การตื่นรู้ · การสร้างใหม่', 'ยังไม่ใช่', 'สิ่งที่ไม่มั่นคงจะถูกรื้อ เพื่อสร้างสิ่งที่แข็งแรงกว่าเดิม', 'ตั้งสติ รับมือทีละเรื่อง แล้วสร้างใหม่บนฐานที่มั่นคง', 'การเปลี่ยนแปลงที่ไม่คาดคิด อาจกลายเป็นโอกาส', 'ใส่ใจสัญญาณจากร่างกาย และตรวจเช็กเป็นระยะ', 'เรื่องที่ค้างคาจะได้พูดกันตรงๆ แล้วจะดีขึ้น', 'เตรียมเงินสำรองไว้ แล้วจะผ่านไปได้', 'หลังพายุ ฟ้าจะใสกว่าเดิม', 'ความจริงที่ได้เห็น จะทำให้ใจเป็นอิสระ'),
+  star: T('ความหวัง', 'ความหวัง · การเยียวยา · แรงบันดาลใจ', 'ใช่', 'ความหวังยังอยู่ และกำลังส่องทางให้คุณ', 'เชื่อมั่นในอนาคต และดูแลใจตนเองให้ดี', 'แรงบันดาลใจใหม่จะพาไปข้างหน้า', 'ช่วงเวลาแห่งการฟื้นฟูและเยียวยา', 'ความสงบสุขกลับมาสู่บ้าน', 'สถานการณ์ค่อยๆ ดีขึ้น', 'สิ่งที่หวังไว้มีโอกาสเป็นจริง', 'ใจได้รับการเยียวยาแล้ว'),
+  moon: T('ความไม่ชัดเจน', 'ความไม่แน่นอน · จินตนาการ · สัญชาตญาณ', 'รอก่อน', 'ตอนนี้ภาพยังไม่ชัด รอให้ทุกอย่างกระจ่างก่อน', 'อย่าตัดสินจากความกังวล ตรวจสอบข้อเท็จจริงให้ครบ', 'ยังมีบางอย่างไม่ชัดเจน ค่อยๆ หาข้อมูล', 'พักผ่อนให้เพียงพอ อย่าคิดมากเกินไป', 'ถามกันตรงๆ ดีกว่าคิดไปเอง', 'ระวังข้อเสนอที่ดูดีเกินจริง', 'ความชัดเจนจะมาถึงในเวลาอันควร', 'ความกังวลส่วนใหญ่ไม่ได้เกิดขึ้นจริง'),
+  sun: T('ความสำเร็จ', 'ความสำเร็จ · ความสุข · ความชัดเจน', 'ใช่', 'ทุกอย่างจะสว่างไสว ผลลัพธ์ออกมาดี', 'เดินหน้าอย่างมั่นใจ และแบ่งปันความสุขกับคนรอบข้าง', 'ความสำเร็จและการยอมรับกำลังมา', 'สุขภาพแข็งแรง พลังเต็มเปี่ยม', 'ช่วงเวลาที่มีความสุขกับครอบครัว', 'การเงินสดใส', 'อนาคตสดใสกว่าที่คาด', 'ใจเบิกบาน ทุกอย่างลงตัว'),
+  judgement: T('การตื่นรู้', 'การตัดสินใจครั้งสำคัญ · การเริ่มใหม่ · เสียงเรียก', 'ใช่', 'ถึงเวลาตัดสินใจครั้งสำคัญ และเริ่มบทใหม่', 'ทบทวนสิ่งที่ผ่านมา แล้วตอบรับโอกาสที่เรียกหา', 'โอกาสครั้งสำคัญมาถึง อย่าลังเล', 'จุดเริ่มต้นของการดูแลตนเองแบบใหม่', 'การให้อภัยนำความใกล้ชิดกลับมา', 'ผลจากสิ่งที่ทำมาจะปรากฏชัด', 'ชีวิตกำลังก้าวสู่ระดับใหม่', 'ให้อภัยตนเอง แล้วเริ่มใหม่ได้เสมอ'),
+  world: T('ความสมบูรณ์', 'ความสำเร็จ · ความสมบูรณ์ · การบรรลุ', 'ใช่', 'สิ่งที่ตั้งใจไว้กำลังจะสำเร็จอย่างสมบูรณ์', 'ยินดีกับความสำเร็จ แล้วเตรียมพร้อมสำหรับก้าวต่อไป', 'เป้าหมายสำคัญจะบรรลุ', 'ร่างกายและจิตใจอยู่ในสมดุล', 'ครอบครัวสมบูรณ์และอบอุ่น', 'ผลตอบแทนเต็มเม็ดเต็มหน่วย', 'การเดินทางรอบนี้จะจบลงอย่างงดงาม', 'ใจเต็มอิ่ม ไม่ขาดสิ่งใด'),
+};
+const TOPIC_KEY = { 'การงาน': 'work', 'สุขภาพ': 'health', 'ครอบครัว': 'family', 'การเงิน': 'money', 'อนาคต': 'future', 'เรื่องในใจ': 'heart' };
+
+/* true random shuffle (crypto) */
+function rnd(n) { const a = new Uint32Array(1); (window.crypto || window.msCrypto).getRandomValues(a); return a[0] % n; }
+function shuffled() { const d = ORDER.slice(); for (let i = d.length - 1; i > 0; i--) { const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; } return d; }
+let DECK = shuffled();
+function drawCard(i) {
+  const id = DECK[i % DECK.length], A1 = ARCANA[id], M = TAROT[id];
+  const on = document.querySelector('#topics .on'), topic = on ? on.textContent.trim() : '';
+  return { id, A1, M, topic, tline: topic ? M.t[TOPIC_KEY[topic]] : '' };
+}
+
+
+const BACK_SVG = `<svg viewBox="0 0 120 200" xmlns="http://www.w3.org/2000/svg">
+ <defs><radialGradient id="bg2" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#6a3cb0"/><stop offset=".65" stop-color="#3d1f78"/><stop offset="1" stop-color="#2a1356"/></radialGradient>
+ <pattern id="bp" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 2 l1 5 l5 1 l-5 1 l-1 5 l-1-5 l-5-1 l5-1z" fill="#f2c14e" opacity=".16"/></pattern></defs>
+ <rect width="120" height="200" rx="8" fill="url(#bg2)"/><rect width="120" height="200" rx="8" fill="url(#bp)"/>
+ <rect x="4" y="4" width="112" height="192" rx="6" fill="none" stroke="#f2c14e" stroke-width="1.4"/>
+ <rect x="8" y="8" width="104" height="184" rx="4" fill="none" stroke="#f2c14e" stroke-width=".6" stroke-dasharray="2 2"/>
+ ${[[9, 9, 0], [111, 9, 90], [111, 191, 180], [9, 191, 270]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})" fill="none" stroke="#f2c14e" stroke-width=".9"><path d="M0 18 Q0 0 18 0"/><path d="M5 18 Q5 5 18 5"/><circle cx="3" cy="3" r="2" fill="#f2c14e"/></g>`).join('')}
+ <g fill="none" stroke="#f2c14e"><circle cx="60" cy="100" r="40" stroke-width=".7"/><circle cx="60" cy="100" r="34" stroke-width="1.2"/><circle cx="60" cy="100" r="22" stroke-width=".7" stroke-dasharray="1.5 2.5"/></g>
+ ${Array.from({ length: 12 }, (_, i) => `<path transform="rotate(${i * 30} 60 100)" d="M60 62 l2.4 6 h-4.8z" fill="#f2c14e"/>`).join('')}
+ ${Array.from({ length: 36 }, (_, i) => { const a = i / 36 * Math.PI * 2; return `<circle cx="${(60 + Math.cos(a) * 37).toFixed(1)}" cy="${(100 + Math.sin(a) * 37).toFixed(1)}" r=".7" fill="#f2c14e"/>`; }).join('')}
+ <path d="M66 84 a18 18 0 1 0 10 28 a15 15 0 1 1 -10 -28z" fill="#f2c14e"/>
+ <circle cx="50" cy="96" r="2" fill="#f2c14e"/>
+ <path d="M60 18 l3 8 l8 3 l-8 3 l-3 8 l-3-8 l-8-3 l8-3z M60 160 l3 8 l8 3 l-8 3 l-3 8 l-3-8 l-8-3 l8-3z" fill="#f2c14e"/>
+ <path d="M30 30 l1 3 l3 1 l-3 1 l-1 3 l-1-3 l-3-1 l3-1z M90 30 l1 3 l3 1 l-3 1 l-1 3 l-1-3 l-3-1 l3-1z M30 166 l1 3 l3 1 l-3 1 l-1 3 l-1-3 l-3-1 l3-1z M90 166 l1 3 l3 1 l-3 1 l-1 3 l-1-3 l-3-1 l3-1z" fill="#f2c14e" opacity=".8"/>
+</svg>`;
+
+
+
+/* ---------- sound ---------- */
+let soundOn = true, ac;
+function A() { if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); return ac; }
+function tone(f, t0, d, v = .08, type = 'sine') { if (!soundOn) return; try { const a = A(), o = a.createOscillator(), g = a.createGain(); o.type = type; o.frequency.value = f; const t = a.currentTime + t0; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .02); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + d + .05); } catch (e) {} }
+const chime = (base = 880) => [1, 1.25, 1.5, 2].forEach((m, i) => tone(base * m, i * .09, 1.2, .05));
+const magic = () => [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => tone(f, i * .07, 1.4, .045));
+const boop = () => { tone(660, 0, .15, .07, 'triangle'); tone(990, .08, .2, .06, 'triangle'); };
+let pad;
+function startPad() { if (pad || !soundOn) return; try { const a = A(); pad = a.createGain(); pad.gain.value = 0; pad.connect(a.destination); pad.gain.linearRampToValueAtTime(.025, a.currentTime + 4);
+  [220, 277.2, 329.6, 440].forEach((f, i) => { const o = a.createOscillator(), l = a.createOscillator(), lg = a.createGain(); o.type = 'sine'; o.frequency.value = f; l.frequency.value = .08 + i * .03; lg.gain.value = 2; l.connect(lg); lg.connect(o.frequency); o.connect(pad); o.start(); l.start(); }); } catch (e) {} }
+$('soundBtn').onclick = () => { soundOn = !soundOn; $('soundBtn').textContent = soundOn ? '♪' : '×'; if (pad) pad.gain.linearRampToValueAtTime(soundOn ? .025 : 0, A().currentTime + .5); else startPad(); };
+const buzz = p => navigator.vibrate && navigator.vibrate(p);
+
+/* ---------- stars bg ---------- */
+const sc = $('stars'), sx = sc.getContext('2d'), fc = $('fx'), fx = fc.getContext('2d'); let W, H;
+function rs() { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; for (const c of [sc, fc]) { c.width = W * d; c.height = H * d; c.getContext('2d').setTransform(d, 0, 0, d, 0, 0); } }
+rs(); addEventListener('resize', rs);
+const ST = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.6 + .3, p: Math.random() * 6, s: Math.random() * .002 + .001 }));
+function star4(c, x, y, r) { c.beginPath(); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .3 : r * 2.4; c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } c.fill(); }
+(function loop(t) { sx.clearRect(0, 0, W, H); for (const s of ST) { const a = .35 + .65 * Math.abs(Math.sin(t * s.s + s.p)); sx.fillStyle = `rgba(255,236,170,${a})`; if (s.r > 1.3) star4(sx, s.x * W, s.y * H, s.r); else { sx.beginPath(); sx.arc(s.x * W, s.y * H, s.r, 0, 7); sx.fill(); } } requestAnimationFrame(loop); })(0);
+
+/* ---------- fx particles ---------- */
+let parts = [], running = false;
+function spawn(x, y, n = 30, power = 6, kinds = ['s']) { for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = Math.random() * power + 1; parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, life: 1, d: Math.random() * .015 + .01, r: Math.random() * 2.5 + 1, k: kinds[i % kinds.length], c: ['#ffe08a', '#fff', '#f6c2c8', '#f2c14e'][i % 4] }); } if (!running) { running = true; requestAnimationFrame(fxLoop); } }
+function fxLoop() { fx.clearRect(0, 0, W, H); parts = parts.filter(p => p.life > 0); for (const p of parts) { p.x += p.vx; p.y += p.vy; p.vx *= .97; p.vy = p.vy * .97 + .05; p.life -= p.d; fx.globalAlpha = Math.max(p.life, 0); fx.fillStyle = p.c;
+  if (p.k === 's') star4(fx, p.x, p.y, p.r); else { fx.font = `${p.r * 8}px serif`; fx.textAlign = 'center'; fx.fillText(p.k, p.x, p.y); } } fx.globalAlpha = 1; if (parts.length) requestAnimationFrame(fxLoop); else { running = false; fx.clearRect(0, 0, W, H); } }
+function centerOf(el) { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove('on'), 1800); }
+
+
+/* ---------- scenes ---------- */
+function show(id) { document.querySelectorAll('.scene').forEach(s => { if (s.id === id) { s.hidden = false; void s.offsetHeight; s.classList.remove('out'); s.style.opacity = '1'; setTimeout(() => { s.style.opacity = ''; s.classList.remove('out'); }, 50); } else if (!s.hidden) { s.classList.add('out'); setTimeout(() => { if (s.classList.contains('out')) s.hidden = true; }, 600); } }); }
+let MODE = 'card';
+function setMode(m) { MODE = m; }
+document.querySelectorAll('.mode').forEach(b => b.onclick = e => { A(); startPad(); chime(784); spawn(e.clientX, e.clientY, 20); setMode(b.dataset.mode); show('s2'); });
+function goHome() {
+  $('s1').classList.add('back'); chime(660); clearInterval(riffle); resetBook(); $('answerBox').hidden = true; $('homeBtn').hidden = true; [...$('topics').children].forEach(x => x.classList.remove('on')); show('s1'); }
+$('homeBtn').onclick = goHome;
+const _show = show; show = id => { _show(id); $('homeBtn').hidden = (id === 's1' || id === 's3'); };
+$('topics').onclick = e => { const b = e.target.closest('button'); if (!b) return; [...$('topics').children].forEach(x => x.classList.toggle('on', x === b && !b.classList.contains('on'))); tone(1175, 0, .3, .05); };
+$('readyBtn').onclick = () => { A(); startPad(); show('s3'); countdown(); };
+
+function countdown() {
+  const el = $('count'); el.textContent = ''; $('cdText').textContent = 'หลับตา ตั้งจิต นึกถึงคำถามในใจ';
+  [1, 2, 3].forEach((n, i) => setTimeout(() => { el.textContent = n; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); tone([523, 659, 784][i], 0, 1, .07); buzz(30); const [x, y] = centerOf(el); spawn(x, y, 16, 4); }, 900 + i * 1300));
+  setTimeout(() => { $('cdText').textContent = 'คำตอบกำลังปรากฏ'; el.textContent = '✦'; magic(); const [x, y] = centerOf(el); spawn(x, y, 60, 9); }, 900 + 3 * 1300);
+  setTimeout(() => { if (MODE === 'book') { show('s5'); resetBook(); } else { show('s4'); dealDeck(); } }, 900 + 3 * 1300 + 1300);
+}
+
+/* ---------- deck ---------- */
+const KINDS = ['cheer', 'wait', 'letgo', 'future'];
+let picked = false;
+function pickReading() {
+  // weight a little toward encouragement
+  const pool = ['cheer', 'cheer', 'cheer', 'future', 'future', 'wait', 'wait', 'letgo'];
+  const k = pool[Math.random() * pool.length | 0], list = READINGS[k].list;
+  const opts = Object.values(ARCANA).filter(a => a.kind === k), A1 = opts[Math.random() * opts.length | 0];
+  return { k, R: { ...A1, label: `${A1.name} · ${KIND_TH[k]}` }, A1, msg: list[Math.random() * list.length | 0] };
+}
+function dealDeck() {
+  DECK = shuffled();
+  picked = false; $('answerBox').hidden = true; $('b4').style.visibility = ''; $('b4').textContent = 'เลือกไพ่หนึ่งใบตามที่ใจบอก';
+  const deck = $('deck'); deck.innerHTML = '';
+  const N = 13, wide = Math.min(deck.clientWidth, 420);
+  for (let i = 0; i < N; i++) {
+    const c = document.createElement('div'); c.className = 'card'; c.innerHTML = `<div class="inner"><div class="face back">${BACK_SVG}</div><div class="face front"></div></div>`;
+    c.style.transform = `translate(0,0) rotate(${(Math.random() - .5) * 10}deg)`; c.style.opacity = 0; deck.appendChild(c);
+    // shuffle phase
+    setTimeout(() => { c.style.opacity = 1; c.style.transform = `translate(${(Math.random() - .5) * 80}px,${(Math.random() - .5) * 30}px) rotate(${(Math.random() - .5) * 30}deg)`; tone(300 + i * 40, 0, .12, .04, 'triangle'); }, 70 * i);
+    setTimeout(() => { c.style.transform = 'translate(0,0) rotate(0)'; }, 1100 + 25 * i);
+    // fan out
+    setTimeout(() => {
+      const t = i - (N - 1) / 2, ang = t * 4.9, R0 = Math.min(290, (wide - 100) / 2 / Math.sin(29.4 * Math.PI / 180)), rad = ang * Math.PI / 180, x = Math.sin(rad) * R0, y = (1 - Math.cos(rad)) * R0;
+      c.dataset.home = `translate(${x.toFixed(1)}px,${(y + 20).toFixed(1)}px) rotate(${ang}deg)`; c.style.transform = c.dataset.home; c.style.zIndex = i; c.classList.add('shine');
+      if (i === N - 1) tone(880, 0, .6, .05);
+    }, 1600 + 45 * i);
+    c.dataset.i = i; c.addEventListener('click', () => choose(c));
+  }
+}
+function choose(c) {
+  if (picked) return; picked = true; A();
+  const D = drawCard(+c.dataset.i), A1 = D.A1;
+  document.querySelectorAll('.card').forEach(x => { x.classList.remove('shine'); if (x !== c) x.classList.add('dim'); });
+  c.classList.add('chosen');
+  c.querySelector('.front').innerHTML = cardFront(A1);
+  const deckR = $('deck').getBoundingClientRect(), ansTop = innerHeight * (innerHeight < 760 ? .36 : .44) + 44, topY = 62, room = ansTop - 14 - topY;
+  const sc = Math.max(1, Math.min(1.75, room / 140)), targetY = (topY + ansTop - 14) / 2 - (deckR.top + deckR.height / 2);
+  $('b4').style.visibility = 'hidden';
+  c.style.transform = `translate(0,${targetY}px) rotate(0) scale(${sc.toFixed(2)})`; chime(660); buzz(20);
+  $('b4').textContent = '';
+  setTimeout(() => { c.classList.add('flip'); magic(); buzz([30, 30, 60]); const [x, y] = centerOf(c); spawn(x, y, 60, 9); }, 750);
+  setTimeout(() => showAnswer(D), 1700);
+}
+/* ---------- book ---------- */
+let bookState = 'closed', riffle = null, leafN = 0;
+const VIG = ['<svg viewBox="0 0 40 24"><path d="M24 4a10 10 0 1 0 6 16a8 8 0 1 1 -6-16z" fill="#c9973f"/><circle cx="10" cy="8" r="1" fill="#c9973f"/><circle cx="34" cy="6" r="1" fill="#c9973f"/></svg>',
+ '<svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="6" fill="#d9a948"/>'+Array.from({length:12},(_,i)=>`<line x1="20" y1="12" x2="${(20+Math.cos(i*Math.PI/6)*11).toFixed(1)}" y2="${(12+Math.sin(i*Math.PI/6)*11).toFixed(1)}" stroke="#c9973f" stroke-width=".8"/>`).join('')+'</svg>',
+ '<svg viewBox="0 0 40 24"><path d="M20 2l2.6 7.4L30 12l-7.4 2.6L20 22l-2.6-7.4L10 12l7.4-2.6z" fill="#d9a948"/></svg>'];
+const HEADS = ['CAPITULUM', 'LIBER LUCIS', 'DE FORTUNA', 'STELLAE', 'LUNA', 'SOL', 'TEMPUS', 'VIA', 'ANIMA', 'SPES'];
+function pageHTML(n) {
+  const r = Math.random, vig = r() < .45, nl = vig ? 9 : 15;
+  let tx = ''; for (let i = 0; i < nl; i++) { const w = i === nl - 1 ? 40 + r() * 30 : 82 + r() * 18; tx += `<i style="width:${w.toFixed(0)}%${i === 0 ? ';margin-left:12%' : ''}"></i>`; if (vig && i === 4) tx += `<div class="vig">${VIG[r() * VIG.length | 0]}</div>`; }
+  return `<div class="hd">${HEADS[r() * HEADS.length | 0]}</div><div class="orn"></div><div class="tx">${tx}</div><div class="no">${n}</div>`;
+}
+let pageNo = 1;
+const tick = () => tone(160 + Math.random() * 60, 0, .05, .05, 'triangle');
+function resetBook() {
+  DECK = shuffled();
+  $('s5').classList.remove('answered');
+  bookState = 'closed'; clearInterval(riffle); $('leaves').innerHTML = ''; leafN = 0; $('answerBox').hidden = true;
+  $('cover').classList.remove('open'); $('cover').classList.add('closed-hint'); $('pageAns').classList.remove('on'); $('book').classList.remove('isOpen'); pageNo = 1; $('basePg').style.opacity = 1; $('basePg').innerHTML = pageHTML(1); $('leftPg').innerHTML = pageHTML('');
+  $('stopBtn').hidden = true; $('b5').textContent = 'แตะที่หนังสือเพื่อเปิด';
+}
+function addLeaf(slow) {
+  const l = document.createElement('div'); l.className = 'leaf' + (slow ? ' slow' : ''); l.style.zIndex = 10 + (++leafN);
+  pageNo += 2; l.innerHTML = `<div class="f paper"><div class="pg">${$('basePg').innerHTML}</div><div class="shade r"></div></div><div class="b paperL"><div class="pg">${pageHTML(pageNo - 1)}</div><div class="shade l"></div></div>`;
+  $('basePg').innerHTML = pageHTML(pageNo);
+  $('leaves').appendChild(l); requestAnimationFrame(() => requestAnimationFrame(() => l.classList.add('turn'))); tick();
+  const all = $('leaves').children; while (all.length > 4) all[0].remove();
+}
+$('book').onclick = () => {
+  if (bookState !== 'closed') return; bookState = 'riffling'; A();
+  $('cover').classList.remove('closed-hint'); $('cover').classList.add('open'); $('book').classList.add('isOpen'); chime(523); buzz(20);
+  $('b5').textContent = 'หยุดเมื่อใจพร้อม';
+  setTimeout(() => { riffle = setInterval(() => addLeaf(false), 150); $('stopBtn').hidden = false; }, 900);
+};
+$('stopBtn').onclick = () => {
+  if (bookState !== 'riffling') return; bookState = 'stopping'; clearInterval(riffle); $('stopBtn').hidden = true; buzz(20);
+  [260, 520, 900].forEach((t, i) => setTimeout(() => addLeaf(i === 2), t));
+  setTimeout(() => {
+    const D = drawCard(pageNo), A1 = D.A1, page = pageNo;
+    $('basePg').style.opacity = 0; $('basePage').classList.remove('glowPage'); void $('basePage').offsetWidth; $('basePage').classList.add('glowPage');
+    $('pageAns').innerHTML = `<div class="pn">— ${page} —</div><div class="mini">${cardFront(A1)}</div>`;
+    $('pageAns').classList.add('on'); magic(); buzz([30, 30, 60]); const [x, y] = centerOf($('basePage')); spawn(x, y, 60, 9);
+    bookState = 'done'; setTimeout(() => { $('s5').classList.add('answered'); setTimeout(() => showAnswer(D), 650); }, 700);
+  }, 1900);
+};
+function showAnswer(D) {
+  $('b5').textContent = '';
+  const M = D.M, A1 = D.A1, msg = M.msg;
+  const words = msg.split(' ').map((w, i) => `<span style="animation-delay:${.15 + i * .18}s">${w}&nbsp;</span>`).join('');
+  const yc = { 'ใช่': '#2f8f68', 'รอก่อน': '#b8862e', 'ยังไม่ใช่': '#9a4a52' }[M.yes];
+  const d0 = .5 + msg.split(' ').length * .18;
+  $('answerBox').innerHTML = `<div class="ans">
+      <div class="kind">${A1.num} · ${A1.name}</div><div class="thn">${M.th}</div><div class="kw">${M.key}</div>
+      <div class="msg">${words}</div>
+      <div class="more" style="animation-delay:${d0}s">
+        <div class="yes">แนวโน้มคำตอบ <b style="background:${yc}">${M.yes}</b></div>
+        <div class="kv"><span>ทางออก</span>${M.way}</div>
+        ${D.tline ? `<div class="kv"><span>เรื่อง${D.topic}</span>${D.tline}</div>` : ''}
+      </div></div>
+    <div class="row"><button class="btn ghost" id="homeBtn2">หน้าแรก</button><button class="btn" id="againBtn">${MODE === 'book' ? 'เปิดหนังสืออีกครั้ง' : 'เปิดไพ่อีกครั้ง'}</button></div>`;
+  $('answerBox').hidden = false; $('answerBox').scrollTop = 0; requestAnimationFrame(() => $('answerBox').scrollTop = 0); $('b4').textContent = '';
+  $('homeBtn2').onclick = goHome;
+  $('againBtn').onclick = () => { chime(784); resetBook(); show('s2'); [...$('topics').children].forEach(x => x.classList.remove('on')); $('answerBox').hidden = true; };
+}
+</script>
+</body>
+</html>
