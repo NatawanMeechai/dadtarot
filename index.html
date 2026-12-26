@@ -162,6 +162,7 @@ h1{font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(28px,8vw,38px);l
 #s5.answered #b5{display:none}
 #s5.answered #bookWrap{margin-top:0}
 .homeBtn{position:fixed;top:max(14px,env(safe-area-inset-top));left:14px;z-index:30;border:1px solid rgba(242,193,78,.5);background:rgba(20,10,45,.6);color:#f2c14e;font:inherit;font-size:15px;padding:8px 14px;border-radius:999px;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rvTag{color:#9a4a52}
 .ans .thn{font-size:15px;color:#8a5a14;margin-top:2px}
 .ans .kw{font-size:12.5px;color:#9a8a6a;margin-top:1px}
 .ans .more{opacity:0;animation:fadeUp .7s forwards;margin-top:12px;border-top:1px dashed rgba(184,134,46,.5);padding-top:10px;text-align:left}
@@ -563,12 +564,49 @@ const TOPIC_KEY = { 'การงาน': 'work', 'สุขภาพ': 'health'
 
 /* true random shuffle (crypto) */
 function rnd(n) { const a = new Uint32Array(1); (window.crypto || window.msCrypto).getRandomValues(a); return a[0] % n; }
-function shuffled() { const d = ORDER.slice(); for (let i = d.length - 1; i > 0; i--) { const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; } return d; }
+let ORIENT = [];
+function newOrient() { ORIENT = Array.from({ length: 22 }, () => rnd(2) === 1); }
+function shuffled() { newOrient(); const d = ORDER.slice(); for (let i = d.length - 1; i > 0; i--) { const j = rnd(i + 1); [d[i], d[j]] = [d[j], d[i]]; } return d; }
 let DECK = shuffled();
+/* ---------- reversed meanings (traditional), framed with a way forward ---------- */
+const R = (th, key, yes, msg, way) => ({ th, key, yes, msg, way });
+const REV = {
+  fool: R('ความประมาท', 'ความประมาท · การตัดสินใจเร็วเกินไป · ความลังเล', 'รอก่อน', 'อย่าเพิ่งกระโจนไปข้างหน้าโดยไม่ดูทาง', 'วางแผนให้รอบคอบก่อน แล้วค่อยเริ่ม'),
+  magician: R('พลังที่ยังไม่ได้ใช้', 'ความไม่มั่นใจ · แผนไม่ชัด · การหลอกลวง', 'รอก่อน', 'ความสามารถมีอยู่ แต่จังหวะยังไม่พร้อม', 'ตรวจสอบข้อมูลและคนรอบตัวให้ดี ก่อนลงมือ'),
+  priestess: R('เสียงภายในถูกกลบ', 'ความลับ · ความสับสน · มองข้ามสัญชาตญาณ', 'ยังไม่ใช่', 'มีบางอย่างที่ยังไม่ถูกเปิดเผย', 'อย่าเชื่อเพียงสิ่งที่ได้ยิน หาข้อเท็จจริงเพิ่ม'),
+  empress: R('การขาดสมดุล', 'การละเลยตนเอง · ความเหนื่อยล้า · การพึ่งพิงมากเกินไป', 'รอก่อน', 'ดูแลตนเองก่อน แล้วสิ่งอื่นจะงอกงามตาม', 'พักผ่อน และให้เวลากับสิ่งที่หล่อเลี้ยงใจ'),
+  emperor: R('การควบคุมที่มากเกินไป', 'ความดื้อรั้น · การใช้อำนาจ · ความไม่ยืดหยุ่น', 'ยังไม่ใช่', 'การยึดแผนเดิมแน่นเกินไป อาจทำให้พลาดโอกาส', 'ยืดหยุ่นขึ้น และรับฟังความเห็นของผู้อื่น'),
+  hierophant: R('การออกนอกกรอบ', 'การตั้งคำถามกับกฎเดิม · คำแนะนำที่ไม่เหมาะ', 'รอก่อน', 'แนวทางเดิมอาจไม่ใช่คำตอบในครั้งนี้', 'ฟังคำแนะนำ แต่ตัดสินใจด้วยวิจารณญาณของตนเอง'),
+  lovers: R('ความไม่ลงรอย', 'การเลือกที่ยาก · ความขัดแย้ง · ค่านิยมไม่ตรงกัน', 'ยังไม่ใช่', 'ใจยังไม่เป็นหนึ่งเดียวกับการตัดสินใจนี้', 'คุยกันให้ชัด และอย่าฝืนเลือกในสิ่งที่ใจไม่ยอมรับ'),
+  chariot: R('การเสียทิศทาง', 'ขาดการควบคุม · แรงต้าน · ความล่าช้า', 'ยังไม่ใช่', 'ตอนนี้แรงต้านยังมาก รีบไปอาจเสียหลัก', 'หยุดตั้งหลัก แล้วกำหนดเป้าหมายใหม่ให้ชัด'),
+  strength: R('ความไม่มั่นใจ', 'ความเหนื่อยล้า · ความกังวล · ใจที่อ่อนแรง', 'รอก่อน', 'ความกังวลกำลังกินพลังของคุณ', 'ใจดีกับตนเอง พักให้หาย แล้วพลังจะกลับมา'),
+  hermit: R('ความโดดเดี่ยวเกินไป', 'การปลีกตัว · ความเหงา · การหลีกเลี่ยง', 'รอก่อน', 'อย่าแบกเรื่องนี้ไว้คนเดียว', 'เปิดใจคุยกับคนที่ไว้ใจ แล้วทางจะชัดขึ้น'),
+  wheel: R('จังหวะที่ไม่เป็นใจ', 'ความไม่แน่นอน · โชคชะงัก · สิ่งที่ควบคุมไม่ได้', 'ยังไม่ใช่', 'วงล้อยังหมุนไม่ถึงคุณ', 'อย่าฝืนจังหวะ เตรียมตัวไว้ แล้วรอรอบหน้า'),
+  justice: R('ความไม่เป็นธรรม', 'ความลำเอียง · ข้อมูลไม่ครบ · ผลที่ยังไม่ลงตัว', 'ยังไม่ใช่', 'บางอย่างยังไม่สมดุล หรือยังไม่ยุติธรรม', 'ตรวจสอบเอกสารและข้อเท็จจริงให้รอบคอบ'),
+  hanged: R('การรอที่ไม่มีจุดหมาย', 'ความลังเล · การยื้อ · การไม่ยอมเปลี่ยน', 'รอก่อน', 'การรอนานเกินไปไม่ได้ช่วยอะไร', 'ตัดสินใจเสียที แม้จะเป็นก้าวเล็กๆ'),
+  death: R('การไม่ยอมปล่อย', 'การยึดติด · กลัวการเปลี่ยนแปลง · ความชะงักงัน', 'ยังไม่ใช่', 'การยึดสิ่งเดิมไว้ กำลังขวางทางใหม่', 'ยอมรับว่าบางอย่างจบแล้ว แล้วจะเดินต่อได้'),
+  temperance: R('ความไม่พอดี', 'ความสุดโต่ง · ความใจร้อน · ขาดสมดุล', 'รอก่อน', 'บางอย่างมากหรือน้อยเกินไป', 'ค่อยๆ ปรับให้พอดี อย่าเร่งรีบ'),
+  devil: R('การหลุดพ้น', 'การปลดปล่อย · การเลิกสิ่งที่ไม่ดี · อิสรภาพ', 'ใช่', 'คุณกำลังหลุดจากสิ่งที่เคยผูกมัด', 'ก้าวต่อไปอย่างมั่นคง และอย่าหวนกลับไปที่เดิม'),
+  tower: R('พายุที่ผ่านไป', 'หลีกเลี่ยงวิกฤตได้ · การเปลี่ยนแปลงภายใน · การฟื้นตัว', 'รอก่อน', 'เรื่องใหญ่อาจเบาลง แต่ยังต้องระวัง', 'แก้ไขจุดอ่อนตอนนี้ ก่อนจะกลายเป็นปัญหา'),
+  star: R('ความหวังที่ริบหรี่', 'ความท้อแท้ · หมดแรงบันดาลใจ · ความไม่มั่นใจ', 'รอก่อน', 'ความหวังยังอยู่ แม้ตอนนี้จะมองไม่ค่อยเห็น', 'เติมพลังใจ แล้วแสงจะกลับมา'),
+  moon: R('ความจริงปรากฏ', 'ความสับสนคลี่คลาย · ความกลัวลดลง · เห็นภาพชัด', 'ใช่', 'หมอกกำลังจาง ความจริงเริ่มชัดเจน', 'เชื่อในสิ่งที่เห็นชัดแล้ว และก้าวต่อ'),
+  sun: R('แสงที่ถูกบดบัง', 'ความสำเร็จล่าช้า · มองโลกในแง่ดีเกินไป', 'รอก่อน', 'ผลดีจะมา แต่อาจช้ากว่าที่หวัง', 'อดทนอีกหน่อย และตั้งความคาดหวังให้พอดี'),
+  judgement: R('การลังเลต่อเสียงเรียก', 'การตำหนิตนเอง · ไม่กล้าตัดสินใจ', 'รอก่อน', 'คุณได้ยินเสียงเรียกแล้ว แต่ยังลังเล', 'ให้อภัยตนเองกับอดีต แล้วตอบรับโอกาสใหม่'),
+  world: R('งานที่ยังไม่จบ', 'ความไม่สมบูรณ์ · ความล่าช้า · ยังขาดอีกนิด', 'รอก่อน', 'เกือบถึงแล้ว แต่ยังมีบางอย่างต้องเก็บให้ครบ', 'ทำสิ่งที่ค้างให้เสร็จ แล้วความสำเร็จจะสมบูรณ์'),
+};
+const REV_TOPIC = {
+  work: 'เรื่องงานควรตรวจสอบรายละเอียดอีกครั้ง และอย่าตัดสินใจเร่งรีบ',
+  health: 'ใส่ใจสัญญาณจากร่างกาย พักผ่อนให้พอ และไม่ฝืนตนเอง',
+  family: 'ใจเย็นและพูดคุยกันมากขึ้น จะช่วยคลายความไม่เข้าใจ',
+  money: 'ชะลอการใช้จ่ายก้อนใหญ่ และตรวจสอบเงื่อนไขให้ถี่ถ้วน',
+  future: 'ภาพอนาคตยังเปลี่ยนแปลงได้ สิ่งที่ทำวันนี้สำคัญที่สุด',
+  heart: 'ให้เวลากับใจตนเอง ความรู้สึกจะค่อยๆ ชัดขึ้น',
+};
 function drawCard(i) {
-  const id = DECK[i % DECK.length], A1 = ARCANA[id], M = TAROT[id];
+  const id = DECK[i % DECK.length], A1 = ARCANA[id], up = TAROT[id], rv = ORIENT[i % DECK.length];
   const on = document.querySelector('#topics .on'), topic = on ? on.textContent.trim() : '';
-  return { id, A1, M, topic, tline: topic ? M.t[TOPIC_KEY[topic]] : '' };
+  const M = rv ? REV[id] : up, tk = TOPIC_KEY[topic];
+  return { id, A1, M, rv, topic, tline: topic ? (rv ? REV_TOPIC[tk] : up.t[tk]) : '' };
 }
 
 
@@ -702,7 +740,7 @@ function choose(c) {
   const D = drawCard(+c.dataset.i), A1 = D.A1;
   document.querySelectorAll('.card').forEach(x => { x.classList.remove('shine'); if (x !== c) x.classList.add('dim'); });
   c.classList.add('chosen');
-  c.querySelector('.front').innerHTML = cardFront(A1);
+  c.querySelector('.front').innerHTML = `<div style="width:100%;height:100%;${D.rv ? 'transform:rotate(180deg)' : ''}">${cardFront(A1)}</div>`;
   const deckR = $('deck').getBoundingClientRect(), ansTop = innerHeight * (innerHeight < 760 ? .36 : .44) + 44, topY = 62, room = ansTop - 14 - topY;
   const sc = Math.max(1, Math.min(1.75, room / 140)), targetY = (topY + ansTop - 14) / 2 - (deckR.top + deckR.height / 2);
   $('b4').style.visibility = 'hidden';
@@ -750,7 +788,7 @@ $('stopBtn').onclick = () => {
   setTimeout(() => {
     const D = drawCard(pageNo), A1 = D.A1, page = pageNo;
     $('basePg').style.opacity = 0; $('basePage').classList.remove('glowPage'); void $('basePage').offsetWidth; $('basePage').classList.add('glowPage');
-    $('pageAns').innerHTML = `<div class="pn">— ${page} —</div><div class="mini">${cardFront(A1)}</div>`;
+    $('pageAns').innerHTML = `<div class="pn">— ${page} —</div><div class="mini" style="${D.rv ? 'transform:rotate(180deg)' : ''}">${cardFront(A1)}</div>`;
     $('pageAns').classList.add('on'); magic(); buzz([30, 30, 60]); const [x, y] = centerOf($('basePage')); spawn(x, y, 60, 9);
     bookState = 'done'; setTimeout(() => { $('s5').classList.add('answered'); setTimeout(() => showAnswer(D), 650); }, 700);
   }, 1900);
@@ -762,7 +800,7 @@ function showAnswer(D) {
   const yc = { 'ใช่': '#2f8f68', 'รอก่อน': '#b8862e', 'ยังไม่ใช่': '#9a4a52' }[M.yes];
   const d0 = .5 + msg.split(' ').length * .18;
   $('answerBox').innerHTML = `<div class="ans">
-      <div class="kind">${A1.num} · ${A1.name}</div><div class="thn">${M.th}</div><div class="kw">${M.key}</div>
+      <div class="kind">${A1.num} · ${A1.name}${D.rv ? ' · <span class="rvTag">ไพ่กลับหัว</span>' : ''}</div><div class="thn">${M.th}</div><div class="kw">${M.key}</div>
       <div class="msg">${words}</div>
       <div class="more" style="animation-delay:${d0}s">
         <div class="yes">แนวโน้มคำตอบ <b style="background:${yc}">${M.yes}</b></div>
