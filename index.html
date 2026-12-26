@@ -214,7 +214,13 @@ h1{font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(28px,8vw,38px);l
 .phRow .a{background:#5a2f98;color:#f2c14e}.phRow .b{background:#ece0c8;color:#5a3a20}
 .gal{position:fixed;inset:0;z-index:74;background:rgba(12,5,30,.96);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(60px,calc(env(safe-area-inset-top) + 50px)) 16px 40px}
 .gal .gt{text-align:center;font-family:'Cinzel',serif;color:#f2c14e;letter-spacing:2px;font-size:13px;margin-bottom:16px}
-.gal figure{margin:0 auto 18px;max-width:460px;background:#fffaf0;padding:8px 8px 10px;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(20px) rotate(var(--r));animation:galIn .7s forwards}
+.gal .gmsg{max-width:420px;margin:0 auto 22px;background:linear-gradient(160deg,#fffaf0,#f6ead2);border:1px solid #d9b77a;border-radius:12px;padding:18px 16px;text-align:center;color:#5a3a20;animation:fadeUp .6s}
+.gal .gmsg .t{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:#a8762a}
+.gal .gmsg .h{font-size:16px;font-weight:500;color:#8a5a14;margin:4px 0 8px}
+.gal .gmsg .m{font-family:'Sriracha',cursive;font-size:18px;line-height:1.7;color:#6a3a3a}
+.gal .gmsg .s{color:#e8a0a8;margin-top:6px}
+#galList{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto;align-items:start}
+.gal figure{margin:0;background:#fffaf0;padding:5px 5px 7px;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(20px) rotate(var(--r));animation:galIn .7s forwards}
 @keyframes galIn{to{opacity:1;transform:translateY(0) rotate(var(--r))}}
 .gal img{display:block;width:100%;height:auto;border-radius:3px}
 .gal .gx{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(242,193,78,.5);background:rgba(20,10,45,.7);color:#f2c14e;font-size:20px;cursor:pointer;z-index:2}
@@ -251,7 +257,7 @@ h1{font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(28px,8vw,38px);l
 <div class="phLock" id="phLock" hidden><div class="phBox"><b>🔒 รูปครอบครัว</b><p>ใส่รหัส 4 หลักเพื่อดูรูป</p>
   <input id="phPin" class="phPin" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"><div class="phErr" id="phErr"></div>
   <div class="phRow"><button class="a" id="phGo">เปิดดู</button><button class="b" id="phX">ปิด</button></div></div></div>
-<div class="gal" id="gal" hidden><button class="gx" id="galX">×</button><div class="gt">OUR FAMILY</div><div id="galList"></div><div class="gend">รักป๊าที่สุด ♡</div></div>
+<div class="gal" id="gal" hidden><button class="gx" id="galX">×</button><div class="gmsg"><div class="t">WITH LOVE</div><div class="h">ของขวัญพิเศษจากครอบครัว</div><div class="m">ขอให้ป๊ามีแต่ความสุข มีความสงบ คิดอะไรขอให้สมหวัง ในทุกๆ วัน รักป๊าที่สุดนะ</div><div class="s">♡</div></div><div class="gt">OUR FAMILY</div><div id="galList"></div><div class="gend">รักป๊าที่สุด ♡</div></div>
 <div class="wishM" id="wishM" hidden><div class="wc" id="wc">
   <button class="x" id="wishX" aria-label="ปิด">×</button>
   <div class="inside"><div class="t">WITH LOVE</div><div class="h">ของขวัญพิเศษจากครอบครัว</div>
