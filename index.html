@@ -201,6 +201,24 @@ h1{font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(28px,8vw,38px);l
 .wc .x{position:absolute;right:-6px;top:-44px;width:36px;height:36px;border-radius:50%;border:1px solid rgba(242,193,78,.5);background:rgba(20,10,45,.6);color:#f2c14e;font-size:18px;cursor:pointer}
 .wc .hrt{position:absolute;pointer-events:none;font-size:14px;color:#e8a0a8;animation:float2 2.6s ease-out forwards}
 @keyframes float2{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-90px) scale(1.1)}}
+.phBtn{margin-top:14px;border:1px solid rgba(184,134,46,.6);background:rgba(255,255,255,.6);color:#8a5a14;font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer;opacity:0;position:relative;z-index:3}
+.wc.on .phBtn{animation:fadeUp .7s 3.4s forwards}
+.phLock{position:fixed;inset:0;z-index:72;background:rgba(15,6,35,.86);display:flex;align-items:center;justify-content:center;padding:24px}
+.phBox{background:linear-gradient(160deg,#fffaf0,#f6ead2);border:1px solid #d9b77a;border-radius:16px;padding:20px 18px;width:min(300px,84vw);text-align:center;color:#5a3a20;animation:fadeUp .4s}
+.phBox b{display:block;font-size:17px;font-weight:500;color:#8a5a14}
+.phBox p{font-size:13.5px;color:#8a7a6e;margin-top:4px}
+.phPin{display:block;width:170px;margin:12px auto 0;font:inherit;font-size:28px;letter-spacing:12px;text-align:center;padding:9px;border-radius:12px;border:2px solid #d9c4a0;background:#fff;color:#3a2a1a}
+.phPin.shake{animation:shk .4s}@keyframes shk{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.phErr{min-height:20px;color:#b03a3a;font-size:13px;margin-top:6px}
+.phRow{display:flex;gap:8px;margin-top:8px}.phRow button{flex:1;border:0;font:inherit;font-size:15px;padding:11px;border-radius:12px;cursor:pointer}
+.phRow .a{background:#5a2f98;color:#f2c14e}.phRow .b{background:#ece0c8;color:#5a3a20}
+.gal{position:fixed;inset:0;z-index:74;background:rgba(12,5,30,.96);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(60px,calc(env(safe-area-inset-top) + 50px)) 16px 40px}
+.gal .gt{text-align:center;font-family:'Cinzel',serif;color:#f2c14e;letter-spacing:2px;font-size:13px;margin-bottom:16px}
+.gal figure{margin:0 auto 18px;max-width:460px;background:#fffaf0;padding:8px 8px 10px;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;transform:translateY(20px) rotate(var(--r));animation:galIn .7s forwards}
+@keyframes galIn{to{opacity:1;transform:translateY(0) rotate(var(--r))}}
+.gal img{display:block;width:100%;height:auto;border-radius:3px}
+.gal .gx{position:fixed;top:max(14px,env(safe-area-inset-top));right:14px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(242,193,78,.5);background:rgba(20,10,45,.7);color:#f2c14e;font-size:20px;cursor:pointer;z-index:2}
+.gal .gend{text-align:center;color:#e8a0a8;font-family:'Sriracha',cursive;font-size:17px;margin-top:8px}
 /* answer */
 #answerBox{position:fixed;left:0;right:0;top:44%;bottom:0;-webkit-overflow-scrolling:touch;padding:0 18px max(22px,env(safe-area-inset-bottom));z-index:15;display:flex;flex-direction:column;align-items:center;text-align:center}
 .ans{border:1px solid rgba(201,151,63,.4);background:rgba(255,250,242,.97);color:var(--ink);border-radius:22px;padding:18px 18px 16px;width:100%;max-width:420px;box-shadow:0 20px 50px rgba(0,0,0,.5);animation:ansIn .7s cubic-bezier(.2,1.3,.4,1)}
@@ -230,11 +248,15 @@ h1{font-family:'Cinzel',serif;color:var(--gold);font-size:clamp(28px,8vw,38px);l
 <svg class="deco moon" viewBox="0 0 100 100"><path d="M62 8a44 44 0 1 0 30 70A36 36 0 1 1 62 8z" fill="#efd28a" stroke="#a8761a" stroke-width="1.5"/></svg>
 <button class="homeBtn" id="homeBtn" hidden>‹ หน้าแรก</button>
 <button class="wishBtn wig" id="wishBtn" aria-label="การ์ดอวยพร"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="#e9c46a" stroke-width="1.4"/><path d="M3.5 7l8.5 6.5L20.5 7" fill="none" stroke="#e9c46a" stroke-width="1.4"/><path d="M12 14.8c-1.6-1.2-2.6-2-2.6-3 0-.7.5-1.2 1.2-1.2.5 0 .9.3 1.4.8.5-.5.9-.8 1.4-.8.7 0 1.2.5 1.2 1.2 0 1-1 1.8-2.6 3z" fill="#e8a0a8"/></svg></button>
+<div class="phLock" id="phLock" hidden><div class="phBox"><b>🔒 รูปครอบครัว</b><p>ใส่รหัส 4 หลักเพื่อดูรูป</p>
+  <input id="phPin" class="phPin" type="tel" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••"><div class="phErr" id="phErr"></div>
+  <div class="phRow"><button class="a" id="phGo">เปิดดู</button><button class="b" id="phX">ปิด</button></div></div></div>
+<div class="gal" id="gal" hidden><button class="gx" id="galX">×</button><div class="gt">OUR FAMILY</div><div id="galList"></div><div class="gend">รักป๊าที่สุด ♡</div></div>
 <div class="wishM" id="wishM" hidden><div class="wc" id="wc">
   <button class="x" id="wishX" aria-label="ปิด">×</button>
   <div class="inside"><div class="t">WITH LOVE</div><div class="h">ของขวัญพิเศษจากครอบครัว</div>
     <div class="m" id="wishMsg">ขอให้ป๊ามีแต่ความสุข มีความสงบ คิดอะไรขอให้สมหวัง ในทุกๆ วัน รักป๊าที่สุดนะ</div>
-    <div class="sig">♡</div></div>
+    <div class="sig">♡</div><button class="phBtn" id="phBtn">📷 ดูรูปครอบครัว</button></div>
   <div class="cov" id="wcCov"><div class="f"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="none" stroke="#f2c14e" stroke-width="1"/><circle cx="50" cy="50" r="42" fill="none" stroke="#f2c14e" stroke-width=".6" stroke-dasharray="1.5 3"/><path d="M50 72c-10-7.5-17-13-17-19.5 0-4.5 3.2-7.5 7.5-7.5 3.4 0 6 2 9.5 5.5 3.5-3.5 6.1-5.5 9.5-5.5 4.3 0 7.5 3 7.5 7.5 0 6.5-7 12-17 19.5z" fill="#f2c14e"/></svg><b>FOR PAPA</b><small>แตะเพื่อเปิดการ์ด</small></div><div class="b"></div></div>
 </div></div>
 <button class="sound" id="soundBtn" aria-label="เสียง" style="font-family:Cinzel,serif;font-size:18px;color:#e9d9b0">♪</button>
@@ -602,12 +624,30 @@ $('homeBtn').onclick = goHome;
 const _show = show; show = id => { _show(id); $('homeBtn').hidden = (id === 's1' || id === 's3'); $('wishBtn').hidden = id !== 's1'; };
 (() => {
   const m = $('wishMsg'); m.innerHTML = m.textContent.split(' ').map((w, i) => `<span style="animation-delay:${.4 + i * .22}s">${w}&nbsp;</span>`).join('');
-  const close = () => { $('wishM').hidden = true; $('wc').classList.remove('open', 'on'); };
+  const close = () => { $('wishM').hidden = true; $('wc').classList.remove('open', 'on'); $('phLock').hidden = true; $('gal').hidden = true; $('galList').innerHTML = ''; $('phPin').value = ''; };
   $('wishBtn').onclick = () => { A(); $('wishBtn').classList.remove('wig'); $('wishM').hidden = false; tone(1175, 0, .3, .04); };
   $('wcCov').onclick = () => { if ($('wc').classList.contains('open')) return; $('wc').classList.add('open'); chime(659); buzz(20);
     setTimeout(() => { $('wc').classList.add('on'); const [x, y] = centerOf($('wc')); spawn(x, y, 24, 4); }, 700);
     for (let i = 0; i < 9; i++) setTimeout(() => { const h = document.createElement('span'); h.className = 'hrt'; h.textContent = '♡'; h.style.left = (15 + Math.random() * 70) + '%'; h.style.bottom = '8%'; $('wc').appendChild(h); setTimeout(() => h.remove(), 2700); }, 1100 + i * 280); };
   $('wishX').onclick = close;
+  const API = 'https://46-62-192-59.sslip.io/dadtarot/api/photos';
+  const lockPh = () => { $('phLock').hidden = true; $('gal').hidden = true; $('galList').innerHTML = ''; $('phPin').value = ''; $('phErr').textContent = ''; };
+  $('phBtn').onclick = e => { e.stopPropagation(); $('phLock').hidden = false; setTimeout(() => $('phPin').focus(), 100); };
+  $('phX').onclick = lockPh; $('galX').onclick = lockPh;
+  document.addEventListener('visibilitychange', () => { if (document.hidden && !$('gal').hidden) lockPh(); });
+  async function unlockPh() {
+    const pin = $('phPin').value.trim(); if (pin.length < 4) return; $('phGo').disabled = true; $('phErr').textContent = '';
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ pin }) });
+      if (r.status === 429) $('phErr').textContent = 'ลองผิดหลายครั้ง รอสักครู่แล้วลองใหม่นะ';
+      else if (!r.ok) { $('phErr').textContent = 'รหัสไม่ถูกต้อง ลองใหม่อีกครั้งนะ'; $('phPin').classList.remove('shake'); void $('phPin').offsetWidth; $('phPin').classList.add('shake'); buzz([60, 40, 60]); $('phPin').value = ''; }
+      else { const d = await r.json(); $('galList').innerHTML = d.photos.map((src, i) => `<figure style="--r:${(i % 2 ? 1.2 : -1.2)}deg;animation-delay:${.15 + i * .18}s"><img src="${src}" alt=""></figure>`).join('');
+        $('phLock').hidden = true; $('gal').hidden = false; $('gal').scrollTop = 0; chime(784); }
+    } catch (e) { $('phErr').textContent = 'เชื่อมต่อไม่ได้ ลองใหม่อีกครั้งนะ'; }
+    $('phGo').disabled = false;
+  }
+  $('phGo').onclick = unlockPh;
+  $('phPin').addEventListener('input', () => { $('phPin').value = $('phPin').value.replace(/\D/g, ''); if ($('phPin').value.length === 4) unlockPh(); });
   $('wishM').addEventListener('click', e => { if (e.target === $('wishM')) close(); });
 })();
 $('topics').onclick = e => { const b = e.target.closest('button'); if (!b) return; [...$('topics').children].forEach(x => x.classList.toggle('on', x === b && !b.classList.contains('on'))); tone(1175, 0, .3, .05); };
